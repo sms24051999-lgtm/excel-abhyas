@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Excel Abhyas: Learn Excel with Practice | Saksham Mohan Saxena</title>
+<meta name="description" content="Excel Abhyas by Saksham Mohan Saxena. Learn Excel from basic to advanced with formula practice, challenges and a final test.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: lesson list left, lesson + live sheet right; stacks on phone */
+:root{--grid:rgba(15,107,65,.08);--hero:linear-gradient(135deg,#0b5233,#12805a);--bg:#eaf4ee;--panel:#fff;--fg:#14231b;--mute:#53665b;--line:#cfdcd4;--accent:#0f6b41;--on:#fff;--soft:#e2f0e8;--bad:#a4361f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--grid:rgba(95,208,152,.07);--hero:linear-gradient(135deg,#0c3d29,#11573d);--bg:#0b130f;--panel:#17221c;--fg:#e4efe8;--mute:#9db3a6;--line:#2d3f35;--accent:#5fd098;--on:#07210f;--soft:#1e3328;--bad:#ff9a84;color-scheme:dark}}
+:root[data-theme="dark"]{--grid:rgba(95,208,152,.07);--hero:linear-gradient(135deg,#0c3d29,#11573d);--bg:#0b130f;--panel:#17221c;--fg:#e4efe8;--mute:#9db3a6;--line:#2d3f35;--accent:#5fd098;--on:#07210f;--soft:#1e3328;--bad:#ff9a84;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/96px 100%,var(--bg);color:var(--fg);font:15px/1.6 Inter,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px}
+.wrap{max-width:1100px;margin:auto}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:2rem}header{background:var(--hero);color:#fff;padding:24px;border-radius:12px;box-shadow:0 8px 24px rgba(8,50,32,.22)}
+header p{margin:4px 0 12px}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}.bar div{height:100%;width:0;background:#ffd75e}
+#count{font-size:13px;margin-top:6px}
+nav{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 10px 12px}
+button[aria-pressed=true]{background:var(--soft);border-color:var(--accent);font-weight:600}
+.grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;margin-top:20px;align-items:start}
+main{min-width:0;display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:14px 0 4px}
+nav ol{list-style:none;margin:0;padding:0}
+nav button{width:100%;display:flex;gap:8px;text-align:left;border:0;background:none;padding:5px 6px}
+nav button[aria-current]{background:var(--soft);font-weight:600}
+.tick{width:22px;flex:none;color:var(--mute);font-variant-numeric:tabular-nums}.ok .tick{color:var(--accent);font-weight:700}
+button,input,textarea{font:inherit;color:var(--fg)}
+button{cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:7px 14px}
+button:disabled{opacity:.4;cursor:default}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:0 2px 10px rgba(8,50,32,.07)}
+#level{font-size:13px;color:var(--accent);font-weight:600}
+.mono,#syn,#formula,#ans{font-family:'JetBrains Mono',ui-monospace,monospace}
+#syn,#ans{background:var(--soft);padding:8px 12px;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+#formula{flex:1 1 220px;min-width:0;background:var(--bg);border:2px solid var(--accent);padding:8px 10px;font-size:16px}
+#result{font-weight:700;overflow-wrap:anywhere}
+.good{color:var(--accent);font-weight:600}.bad{color:var(--bad)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font:13px 'JetBrains Mono',ui-monospace,monospace;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:4px 9px;text-align:left}
+th{background:var(--soft);color:var(--mute);text-align:center;font-weight:400}
+td.n{text-align:right}td.hd{font-weight:600}
+#raw{width:100%;height:90px;background:var(--bg)}
+footer{margin-top:24px;color:var(--mute);font-size:13px}
+.hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin:8px 0 18px}
+.hero>div{flex:1 1 260px;min-width:0}.hero p{margin:0 0 6px}
+.demo{background:#fff;color:#14231b;border-radius:8px;padding:14px;font-family:'JetBrains Mono',ui-monospace,monospace;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.fxline{min-height:3.2em;overflow-wrap:anywhere;font-size:14px}.fxline b{color:#0f6b41;margin-right:10px;font-style:italic}
+.fxline i{display:inline-block;width:2px;height:1em;background:#0f6b41;vertical-align:middle;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.fxline i{animation:none}}
+.out{border:2px solid #0f6b41;padding:6px 10px;font-size:22px;font-weight:600;min-height:48px}
+.rank{font:700 26px 'Space Grotesk',system-ui,sans-serif;color:#ffd75e}
+#start{background:#ffd75e;border-color:#ffd75e;color:#14231b;font-weight:600;margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.fin{flex:1 1 150px;min-width:0;background:var(--bg);border:1px solid var(--accent);border-radius:4px;padding:8px 10px;font:16px 'JetBrains Mono',ui-monospace,monospace}
+.owner{display:inline-flex;align-items:center;gap:12px;margin-bottom:10px;padding:8px 18px 8px 8px;border:1px solid rgba(255,215,94,.6);border-radius:40px;line-height:1.3}
+.owner small{display:block;color:#ffd75e;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.owner strong{font:700 18px 'Space Grotesk',system-ui,sans-serif}
+.mono-badge{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#ffd75e;color:#0b3d28;font:700 14px 'Space Grotesk',system-ui,sans-serif}
+.mono-badge.big{width:88px;height:88px;font-size:26px;margin:0 auto 12px}
+#welcome{width:min(420px,calc(100% - 32px));border:2px solid #ffd75e;border-radius:16px;padding:32px 24px;text-align:center;color:#fff;background:linear-gradient(150deg,#0b5233,#12805a)}
+#welcome::backdrop{background:rgba(5,25,16,.85)}
+#welcome h2{font-size:1.8rem}#welcome p{margin:6px 0}#welcome .role{color:#ffd75e;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+#welcome .enter{margin-top:14px;background:#ffd75e;border-color:#ffd75e;color:#14231b;font-weight:600}
+#theme{float:right;background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4);color:#fff}
+.gap{margin-top:20px}#badges{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}#badges li{border:1px solid var(--line);border-radius:20px;padding:4px 12px;color:var(--mute)}#badges li.got{background:var(--soft);color:var(--fg);font-weight:600}
+.score{margin-top:12px;border:2px solid var(--accent);border-radius:10px;padding:16px;text-align:center}.score strong{display:block;font:700 30px 'Space Grotesk',system-ui,sans-serif}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}.two table{white-space:normal;width:100%}
+.li{display:inline-block;margin:6px 8px;padding:6px 14px;border-radius:4px;background:#0a66c2;color:#fff;font-weight:600;text-decoration:none}
+select{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px;max-width:100%}#psteps{font:13px JetBrains Mono,ui-monospace,monospace;overflow-wrap:anywhere}
+#tname{display:block;width:100%;max-width:320px;margin-bottom:10px}
+#cards{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;align-items:stretch}.hintline{flex-basis:100%;margin:0}
+.rcard,.bcard{flex:1 1 280px;min-width:0;border-radius:14px;padding:20px;overflow-wrap:anywhere}
+.rcard{border:2px solid var(--accent);background:var(--panel)}.rcard p,.bcard p{margin:4px 0}.rcard h4{margin:14px 0 6px}
+.brand{letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:600}
+.rname{font:700 22px 'Space Grotesk',system-ui,sans-serif}.rscore{font:700 40px 'Space Grotesk',system-ui,sans-serif;color:var(--accent)}
+.rbar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.rbar div{height:100%;background:var(--accent)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.chips li{background:var(--soft);border-radius:20px;padding:2px 10px;font-size:13px}
+.bcard{text-align:center;color:#fff;background:linear-gradient(150deg,#0b5233,#12805a);border:4px solid #ffd75e;display:flex;flex-direction:column;justify-content:center}
+.medal{font-size:64px;line-height:1.2}.btitle{font:700 30px 'Space Grotesk',system-ui,sans-serif;color:#ffd75e}
+.menu{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 0;background:var(--bg)}
+.menu button{padding:9px 2px;font-weight:600;font-size:14px}.menu button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:12;background:var(--bg)}
+.two.one{grid-template-columns:minmax(0,1fr)}main{scroll-margin-top:70px}
+@media (max-width:480px){.menu button{font-size:11.5px;white-space:nowrap;overflow:hidden}}
+@media (max-width:720px){.two{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}nav{order:2}}
+</style>
+<dialog id="welcome" aria-labelledby="wname">
+<div class="mono-badge big" aria-hidden="true">SMS</div>
+<p>Welcome to <b>Excel Abhyas</b></p>
+<h2 id="wname">Saksham Mohan Saxena</h2>
+<p class="role">Founder &amp; Owner</p>
+<p>Learn Excel step by step: read, practise and test yourself.</p>
+<a class="li" href="https://www.linkedin.com/in/saksham-mohan-saxena-221b461a4" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+<form method="dialog"><button class="enter" autofocus>Enter website →</button></form>
+</dialog>
+<div class="wrap">
+<header><button type="button" id="theme"></button><h1>Excel Abhyas</h1><p>Learn Excel from Basic to Advanced, with practice at every step.</p><div class="owner"><span class="mono-badge" aria-hidden="true">SMS</span><span><small>Founder &amp; Owner</small><strong>Saksham Mohan Saxena</strong></span></div>
+<a class="li" href="https://www.linkedin.com/in/saksham-mohan-saxena-221b461a4" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+<div class="hero"><div class="demo" aria-label="Live formula demo"><div class="fxline"><b>fx</b><span id="dtype"></span><i></i></div><div class="out" id="dout"></div></div>
+<div><p class="rank"><span id="rank"></span></p><p id="xp"></p><button type="button" id="start">Start learning →</button></div></div>
+<div class="bar"><div id="fill"></div></div><div id="count"></div></header>
+<div class="menu" role="tablist" aria-label="Sections"><button type="button" role="tab" id="tab-learn">📘 Learn</button><button type="button" role="tab" id="tab-practice">✍️ Practice</button><button type="button" role="tab" id="tab-test">🎓 Test</button><button type="button" role="tab" id="tab-resources">📂 Resources</button></div>
+<div class="two">
+<section class="card"><h3>⚡ 60-second challenge</h3><p>Solve as many basic and intermediate formulas as you can. The data sheet appears when you start.</p><p id="best"></p>
+<button type="button" class="main" id="go">Start challenge</button>
+<div id="game" hidden><strong id="time"></strong><div class="scroll" id="csheet"></div><p id="cq"></p><form id="cform" class="row"><input class="fin" id="cf" aria-label="Challenge formula" placeholder="=" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="main">Go</button><button type="button" id="skip">Skip</button></form></div><p id="cmsg" role="status"></p></section>
+<section class="card"><h3>🧪 Formula playground and explainer</h3><p>Run any formula from the lessons and see how the result is built, step by step.</p><form id="play" class="row"><input class="fin" id="pf" aria-label="Playground formula" placeholder="=MAX(D2:D9)" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="main">Run</button></form><p>Result: <strong class="mono" id="pout"></strong></p><ol id="psteps"></ol><details><summary>Show the sales sheet</summary><div class="scroll" id="sheet2"></div></details></section>
+</div>
+<div class="grid">
+<nav id="list" aria-label="Lessons"></nav>
+<main id="lesson">
+ <section class="card"><div id="level"></div><h3 id="title"></h3><p id="why"></p><div id="syn"></div></section>
+ <section class="card" id="fx"><h3>Practice</h3><div class="row" id="tabs"></div><p id="q"></p>
+  <form id="form" class="row"><input id="formula" aria-label="Type your formula" placeholder="=" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="main">Check</button></form>
+  <div class="row">Result: <span id="result" class="mono"></span></div><div id="msg" role="status"></div>
+  <div class="row"><button type="button" id="hintb">Hint</button><button type="button" id="ansb">Show answer</button></div>
+  <p id="hint" hidden></p><p id="ans" hidden></p></section>
+ <section class="card" id="real" hidden><h3>Do this in Excel</h3><ol id="steps"></ol><div class="row"><button type="button" class="copy">Copy practice data</button><button type="button" class="main" id="mark"></button></div></section>
+ <section class="card"><h3>Practice sheet (example data)</h3><div class="scroll" id="sheet" style="margin-top:10px"></div><div class="row"><button type="button" class="copy">Copy practice data</button></div><textarea id="raw" hidden readonly aria-label="Practice data"></textarea></section>
+ <div class="row"><button type="button" id="prev">← Previous</button><button type="button" id="next">Next →</button></div>
+</main>
+</div>
+<div class="two">
+<section class="card"><h3>📅 Daily challenge</h3><p id="streak"></p><p id="dq"></p><form id="dform" class="row"><input class="fin" id="df" aria-label="Daily formula" placeholder="=" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="main">Check</button></form><p id="dmsg" role="status"></p><details><summary>Show the sales sheet</summary><div class="scroll" id="dsheet"></div></details></section>
+<section class="card"><h3>🏅 Badges</h3><ul id="badges"></ul></section>
+</div>
+<div class="two">
+<section class="card"><h3>🛠️ Fix the formula</h3><p>The formula below is broken. Find the mistake and correct it. Uses the sales sheet.</p><strong id="xn"></strong><p id="xq"></p><form id="xform" class="row"><input class="fin" id="xf" aria-label="Broken formula" placeholder="=" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="main">Check</button><button type="button" id="xnext">Next</button></form><p id="xmsg" role="status"></p></section>
+<section class="card"><h3>🎯 Office mission</h3><select id="mpick" aria-label="Choose a mission"></select><p id="mstory"></p><p><b id="mq"></b></p><form id="mform" class="row"><input class="fin" id="mf" aria-label="Mission formula" placeholder="=" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="main">Submit</button></form><p id="mmsg" role="status"></p><ul id="mreport"></ul><p><small>Uses the sales sheet. See it in the playground above.</small></p></section>
+</div>
+<section class="card gap"><h3>🎓 Final test</h3><p>20 random formula questions, one attempt each. At the end you get a Skill Report Card and an Achievement Badge Card.</p><input class="fin" id="tname" aria-label="Your name" placeholder="Enter your name" maxlength="40"><button type="button" class="main" id="tstart">Start final test</button>
+<div id="trun" hidden><strong id="tn"></strong><div class="scroll" id="tsheet"></div><p id="tq"></p><form id="tform" class="row"><input class="fin" id="tf" aria-label="Test formula" placeholder="=" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="main">Submit</button><button type="button" id="tskip">Skip</button></form></div>
+<div id="tcard" class="score" hidden><small>Score card</small><strong id="tscore"></strong><b id="tgrade"></b><p id="tweak"></p></div>
+<div id="cards" hidden>
+<div class="rcard"><p class="brand">Excel Abhyas · Skill Report Card</p><p class="rname" id="rname"></p><p class="rscore" id="rscore"></p><p id="rdate"></p>
+<div class="rbar"><div id="rfill"></div></div><h4>✅ Strong topics</h4><ul class="chips" id="rstrong"></ul><h4>📌 To improve</h4><ul class="chips" id="rweak"></ul></div>
+<div class="bcard"><div class="medal" aria-hidden="true">🏆</div><p class="brand">Achievement Badge</p><p class="btitle" id="btitle"></p><p class="rname" id="bname"></p><p id="bscore"></p><p><small>Excel Abhyas · Founder: Saksham Mohan Saxena</small></p></div>
+<p class="hintline"><small>Take a screenshot to save or share. These are self-practice results, not an official certificate.</small></p></div></section>
+<div class="two"><section class="card"><h3>⌨️ Shortcuts (Excel for Windows)</h3><div class="scroll"><table><tr><td class="hd">Ctrl + C / V</td><td>Copy and paste</td></tr><tr><td class="hd">Ctrl + Z / Y</td><td>Undo and redo</td></tr><tr><td class="hd">Ctrl + Arrow</td><td>Jump to the edge of data</td></tr><tr><td class="hd">Ctrl + Shift + Arrow</td><td>Select to the edge of data</td></tr><tr><td class="hd">Ctrl + T</td><td>Create a Table</td></tr><tr><td class="hd">Ctrl + Shift + L</td><td>Filters on or off</td></tr><tr><td class="hd">Alt + =</td><td>AutoSum</td></tr><tr><td class="hd">F2</td><td>Edit the cell</td></tr><tr><td class="hd">F4</td><td>Add $ to a reference</td></tr><tr><td class="hd">Ctrl + 1</td><td>Format Cells</td></tr><tr><td class="hd">Ctrl + ;</td><td>Insert today's date</td></tr><tr><td class="hd">Ctrl + D</td><td>Fill down</td></tr></table></div></section><section class="card"><h3>💼 Interview questions</h3><details><summary>What is the difference between VLOOKUP and XLOOKUP?</summary><p>VLOOKUP searches the first column of a table and returns by column number. XLOOKUP takes separate search and result ranges, can look left and defaults to exact match.</p></details><details><summary>What is the difference between COUNT, COUNTA and COUNTBLANK?</summary><p>COUNT counts numbers, COUNTA counts non-empty cells and COUNTBLANK counts empty cells.</p></details><details><summary>What is an absolute reference?</summary><p>A reference with $, such as $A$1, that does not change when the formula is copied.</p></details><details><summary>When do you use a Pivot Table?</summary><p>To summarise large data quickly by categories, for example sales by city.</p></details><details><summary>Why use INDEX and MATCH?</summary><p>It can return a value from the left of the search column and does not break when columns are inserted.</p></details><details><summary>How do you remove duplicates?</summary><p>Select the data and choose Data &gt; Remove Duplicates. Keep a copy of the original first.</p></details><details><summary>What does IFERROR do?</summary><p>It returns a value you choose when a formula results in an error.</p></details><details><summary>What is Power Query used for?</summary><p>To import, clean and reshape data with steps that can be refreshed.</p></details></section></div>
+<footer><a class="li" href="https://www.linkedin.com/in/saksham-mohan-saxena-221b461a4" target="_blank" rel="noopener">Connect on LinkedIn ↗</a><br>© 2026 Saksham Mohan Saxena. The formula checker is this website's own small engine, not real Excel, and runs the common functions taught here. Menu names may differ slightly between Excel versions. Progress is saved only in your browser.</footer>
+</div>
+<script>
+function makeEngine(grid){
+  const colN=c=>c.charCodeAt(0)-65;
+  const err=c=>{const e=new Error(c);e.code=c;throw e};
+  function lex(s){
+    const re=/\s*(?:("(?:[^"]|"")*")|(\$?[A-Za-z]\$?\d+(?![A-Za-z0-9_(]))|([A-Za-z][A-Za-z0-9.]*)|(\d+(?:\.\d+)?|\.\d+)|(<>|<=|>=|[-+*\/^&=<>(),:%]))/y;
+    const out=[];s=s.trim();let i=0;
+    while(i<s.length){re.lastIndex=i;const m=re.exec(s);if(!m)err('#SYNTAX!');i=re.lastIndex;
+      if(m[1])out.push({t:'str',v:m[1].slice(1,-1).replace(/""/g,'"')});
+      else if(m[2])out.push({t:'ref',v:m[2].replace(/\$/g,'').toUpperCase()});
+      else if(m[3])out.push({t:'name',v:m[3].toUpperCase()});
+      else if(m[4])out.push({t:'num',v:+m[4]});
+      else out.push({t:'op',v:m[5]});}
+    return out;
+  }
+  const cell=r=>{const row=grid[+r.slice(1)-1];const v=row?row[colN(r[0])]:undefined;return v===undefined?'':v};
+  function range(a,b){
+    const c1=Math.min(colN(a[0]),colN(b[0])),c2=Math.max(colN(a[0]),colN(b[0]));
+    const r1=Math.min(+a.slice(1),+b.slice(1)),r2=Math.max(+a.slice(1),+b.slice(1));
+    if(r2-r1>200)err('#REF!');
+    const rows=[];for(let r=r1;r<=r2;r++){const row=[];for(let c=c1;c<=c2;c++)row.push(cell(String.fromCharCode(65+c)+r));rows.push(row)}
+    return {rows};
+  }
+  function parse(tok){
+    let p=0;const peek=()=>tok[p],isOp=v=>tok[p]&&tok[p].t==='op'&&tok[p].v===v;
+    const eat=v=>{if(!isOp(v))err('#SYNTAX!');p++};
+    function bin(next,ops){return()=>{let a=next();while(tok[p]&&tok[p].t==='op'&&ops.includes(tok[p].v)){const o=tok[p++].v;a={k:'bin',o,a,b:next()}}return a}}
+    function unary(){if(isOp('-')){p++;return{k:'neg',a:unary()}}if(isOp('+')){p++;return unary()}let a=prim();while(isOp('%')){p++;a={k:'bin',o:'/',a,b:{k:'lit',v:100}}}return a}
+    const pow=bin(unary,['^']),mul=bin(pow,['*','/']),add=bin(mul,['+','-']),cat=bin(add,['&']),cmp=bin(cat,['=','<>','<','>','<=','>=']);
+    function prim(){
+      const t=peek();if(!t)err('#SYNTAX!');p++;
+      if(t.t==='num'||t.t==='str')return{k:'lit',v:t.v};
+      if(t.t==='ref'){if(isOp(':')){p++;const u=tok[p++];if(!u||u.t!=='ref')err('#SYNTAX!');return{k:'range',a:t.v,b:u.v}}return{k:'ref',v:t.v}}
+      if(t.t==='name'){if(t.v==='TRUE'||t.v==='FALSE')return{k:'lit',v:t.v==='TRUE'};
+        if(!isOp('('))err('#NAME?');p++;const args=[];
+        if(!isOp(')')){do{args.push(cmp())}while(isOp(',')&&++p)}
+        eat(')');return{k:'fn',n:t.v,args}}
+      if(t.v==='('){const a=cmp();eat(')');return a}
+      err('#SYNTAX!');
+    }
+    const tree=cmp();if(p<tok.length)err('#SYNTAX!');return tree;
+  }
+  const scalar=v=>{if(v&&v.rows){if(v.rows.length===1&&v.rows[0].length===1)return v.rows[0][0];err('#VALUE!')}return v};
+  const num=v=>{v=scalar(v);if(v==='')return 0;const n=Number(v);if(isNaN(n))err('#VALUE!');return n};
+  const str=v=>{v=scalar(v);return typeof v==='boolean'?String(v).toUpperCase():String(v)};
+  const bool=v=>{v=scalar(v);if(typeof v==='string'&&v!=='')err('#VALUE!');return !!v};
+  const flat=v=>v&&v.rows?v.rows.flat():[v];
+  const eq=(a,b)=>typeof a==='string'&&typeof b==='string'?a.toLowerCase()===b.toLowerCase():a===b;
+  function crit(c){
+    c=scalar(c);const m=typeof c==='string'?c.match(/^(<>|<=|>=|=|<|>)(.*)$/):null;
+    const op=m?m[1]:'=';let x=m?m[2]:c;if(typeof x==='string'&&x!==''&&!isNaN(+x))x=+x;
+    return v=>{if(op==='=')return eq(v,x);if(op==='<>')return !eq(v,x);
+      if(typeof v!==typeof x||v==='')return false;
+      return op==='<'?v<x:op==='>'?v>x:op==='<='?v<=x:v>=x};
+  }
+  function mask(pairs,len){
+    const keep=Array(len).fill(true);
+    for(let i=0;i<pairs.length;i+=2){const r=flat(pairs[i]),f=crit(pairs[i+1]);if(r.length!==len)err('#VALUE!');r.forEach((v,j)=>{if(!f(v))keep[j]=false})}
+    return keep;
+  }
+  const nums=args=>args.flatMap(a=>a&&a.rows?a.rows.flat().filter(v=>typeof v==='number'):[num(a)]);
+  const sum=a=>a.reduce((x,y)=>x+y,0);
+  const avg=a=>a.length?sum(a)/a.length:err('#DIV/0!');
+  const pick=(r,keep)=>{const v=flat(r);if(v.length!==keep.length)err('#VALUE!');return v.filter((x,i)=>keep[i]&&typeof x==='number')};
+  const exact=(list,x)=>list.findIndex(v=>eq(v,x));
+  const dt=v=>new Date(Date.UTC(1899,11,30)+Math.floor(num(v))*864e5);
+  const F={
+    YEAR:a=>dt(a[0]).getUTCFullYear(),MONTH:a=>dt(a[0]).getUTCMonth()+1,DAY:a=>dt(a[0]).getUTCDate(),
+    DAYS:a=>Math.floor(num(a[0]))-Math.floor(num(a[1])),
+    DATE:a=>(Date.UTC(num(a[0]),num(a[1])-1,num(a[2]))-Date.UTC(1899,11,30))/864e5,
+    SUM:a=>sum(nums(a)),AVERAGE:a=>avg(nums(a)),
+    MAX:a=>{const n=nums(a);return n.length?Math.max(...n):0},MIN:a=>{const n=nums(a);return n.length?Math.min(...n):0},
+    COUNT:a=>a.flatMap(flat).filter(v=>typeof v==='number').length,
+    COUNTA:a=>a.flatMap(flat).filter(v=>v!=='').length,
+    COUNTIF:a=>mask(a,flat(a[0]).length).filter(Boolean).length,
+    COUNTIFS:a=>mask(a,flat(a[0]).length).filter(Boolean).length,
+    SUMIF:a=>sum(pick(a[2]||a[0],mask([a[0],a[1]],flat(a[0]).length))),
+    SUMIFS:a=>sum(pick(a[0],mask(a.slice(1),flat(a[0]).length))),
+    AVERAGEIF:a=>avg(pick(a[2]||a[0],mask([a[0],a[1]],flat(a[0]).length))),
+    AVERAGEIFS:a=>avg(pick(a[0],mask(a.slice(1),flat(a[0]).length))),
+    AND:a=>a.flatMap(flat).every(bool),OR:a=>a.flatMap(flat).some(bool),NOT:a=>!bool(a[0]),
+    LEFT:a=>str(a[0]).slice(0,a.length>1?num(a[1]):1),
+    RIGHT:a=>{const s=str(a[0]),n=a.length>1?num(a[1]):1;return n?s.slice(-n):''},
+    MID:a=>str(a[0]).substr(num(a[1])-1,num(a[2])),
+    LEN:a=>str(a[0]).length,UPPER:a=>str(a[0]).toUpperCase(),LOWER:a=>str(a[0]).toLowerCase(),
+    PROPER:a=>str(a[0]).toLowerCase().replace(/(^|[^a-z])([a-z])/g,(m,x,y)=>x+y.toUpperCase()),
+    TRIM:a=>str(a[0]).trim().replace(/ +/g,' '),
+    CONCAT:a=>a.flatMap(flat).map(str).join(''),CONCATENATE:a=>a.map(str).join(''),
+    TEXTJOIN:a=>a.slice(2).flatMap(flat).filter(v=>!bool(a[1])||v!=='').map(str).join(str(a[0])),
+    ROUND:a=>{const m=10**num(a[1]||0);return Math.round(num(a[0])*m)/m},
+    ABS:a=>Math.abs(num(a[0])),
+    SUMPRODUCT:a=>{const l=a.map(flat);if(l.some(x=>x.length!==l[0].length))err('#VALUE!');return sum(l[0].map((_,i)=>l.reduce((p,x)=>p*(typeof x[i]==='number'?x[i]:0),1)))},
+    VLOOKUP:a=>{if(a.length<4||bool(a[3]))err('#USE FALSE');const t=a[1].rows,i=exact(t.map(r=>r[0]),scalar(a[0])),c=num(a[2]);if(i<0)err('#N/A');if(c<1||c>t[0].length)err('#REF!');return t[i][c-1]},
+    MATCH:a=>{if(a.length<3||num(a[2])!==0)err('#USE 0');const i=exact(flat(a[1]),scalar(a[0]));if(i<0)err('#N/A');return i+1},
+    INDEX:a=>{const t=a[0].rows;let r=num(a[1]),c=a.length>2?num(a[2]):1;if(t.length===1&&a.length<3){c=r;r=1}const v=t[r-1]&&t[r-1][c-1];if(v===undefined)err('#REF!');return v},
+    XLOOKUP:a=>{const i=exact(flat(a[1]),scalar(a[0]));if(i<0){if(a.length>3)return scalar(a[3]);err('#N/A')}return flat(a[2])[i]}
+  };
+  const fmt=v=>v&&v.rows?'range':typeof v==='string'?'"'+v+'"':typeof v==='boolean'?String(v).toUpperCase():String(Math.round(v*10000)/10000);
+  const un=n=>n.k==='lit'?fmt(n.v):n.k==='ref'?n.v:n.k==='range'?n.a+':'+n.b:n.k==='neg'?'-'+un(n.a):n.k==='fn'?n.n+'('+n.args.map(un).join(',')+')':[n.a,n.b].map(c=>c.k==='bin'?'('+un(c)+')':un(c)).join(n.o);
+  let trace=null;
+  function ev(n){
+    const v=calc(n);
+    if(trace&&(n.k==='fn'||n.k==='bin'||n.k==='ref'))trace.push(un(n)+' → '+fmt(v));
+    return v;
+  }
+  function calc(n){
+    switch(n.k){
+      case 'lit':return n.v;
+      case 'ref':return cell(n.v);
+      case 'range':return range(n.a,n.b);
+      case 'neg':return -num(ev(n.a));
+      case 'bin':{
+        const a=ev(n.a),b=ev(n.b),o=n.o;
+        if(o==='&')return str(a)+str(b);
+        if(o==='=')return eq(scalar(a),scalar(b));
+        if(o==='<>')return !eq(scalar(a),scalar(b));
+        if('<>'.includes(o[0])){const x=scalar(a),y=scalar(b);return o==='<'?x<y:o==='>'?x>y:o==='<='?x<=y:x>=y}
+        const x=num(a),y=num(b);
+        if(o==='/'&&y===0)err('#DIV/0!');
+        return o==='+'?x+y:o==='-'?x-y:o==='*'?x*y:o==='/'?x/y:x**y;
+      }
+      case 'fn':{
+        if(n.n==='IF')return bool(ev(n.args[0]))?ev(n.args[1]):(n.args[2]?ev(n.args[2]):false);
+        if(n.n==='IFS'){for(let i=0;i<n.args.length;i+=2)if(bool(ev(n.args[i])))return ev(n.args[i+1]);err('#N/A')}
+        if(n.n==='IFERROR'){try{return scalar(ev(n.args[0]))}catch(e){if(e.code==='#SYNTAX!'||e.code==='#NAME?')throw e;return ev(n.args[1])}}
+        if(!Object.prototype.hasOwnProperty.call(F,n.n))err('#NAME?');
+        if(!n.args.length)err('#VALUE!');
+        return F[n.n](n.args.map(ev));
+      }
+    }
+  }
+  return (formula,steps)=>{
+    trace=steps||null;
+    try{return {value:scalar(ev(parse(lex(formula.replace(/^\s*=/,'').replace(/[“”]/g,'"')))))}}
+    catch(e){return {error:e.code||'#VALUE!'}}
+  };
+}
+const DATA=[
+ ['Name','City','Product','Units','Rate','Target','Code'],
+ ['amit','Bareilly','Cone',120,30,3000,'BR-101'],
+ ['neha','Lucknow','Cup',200,20,4500,'LK-102'],
+ ['ravi','Bareilly','Brick',45,150,6000,'BR-103'],
+ ['pooja','Kanpur','Cone',90,30,3000,'KN-104'],
+ ['imran','Lucknow','Brick',60,150,8000,'LK-105'],
+ ['sunita','Kanpur','Cup',310,20,5000,'KN-106'],
+ ['deepak','Bareilly','Cup',150,20,3500,'BR-107'],
+ ['kiran','Lucknow','Cone',175,30,5000,'LK-108']
+];
+DATA[0].push('Commission %');DATA[1].push(0.02);
+// f=formula practice, x=real Excel practice
+const L=[
+{l:'Basic',id:'cells',t:'Cells and formulas',why:'Every formula starts with =. Type the cell address (D2) instead of the value, so the answer updates when the data changes.',syn:'=D2*E2',q:'Calculate the sales for row 2: Units × Rate.',a:'=D2*E2',hint:'Units are in column D and Rate is in column E.'},
+{l:'Basic',id:'sum',t:'SUM',why:'Adds up a whole range. D2:D9 means every cell from D2 to D9.',syn:'=SUM(range)',q:'How many Units were sold in total?',a:'=SUM(D2:D9)',need:'SUM',hint:'The range is D2:D9.'},
+{l:'Basic',id:'avg',t:'AVERAGE',why:'Divides the total by the count, in a single function.',syn:'=AVERAGE(range)',q:'What is the average number of Units?',a:'=AVERAGE(D2:D9)',need:'AVERAGE',hint:'Write it the same way as SUM.'},
+{l:'Basic',id:'max',t:'MAX and MIN',why:'Find the largest and smallest values instantly.',syn:'=MAX(range)   =MIN(range)',q:'Find the difference between the highest and lowest Units.',a:'=MAX(D2:D9)-MIN(D2:D9)',need:'MAX',hint:'Use one formula: MAX(...) - MIN(...).'},
+{l:'Basic',id:'count',t:'COUNT and COUNTA',why:'COUNT counts only numbers. COUNTA counts every filled cell, including text.',syn:'=COUNTA(range)',q:'How many executive names are in column A?',a:'=COUNTA(A2:A9)',need:'COUNTA',hint:'Names are text, so COUNT would return 0.'},
+{l:'Basic',id:'abs',t:'Absolute reference ($)',why:'Add $ to a cell that must stay fixed when you copy a formula down: $H$2. In Excel, press F4 to add it.',syn:'=D2*E2*$H$2',q:'Calculate the commission for row 3 (neha). Commission % is in H2, so keep it fixed.',a:'=D3*E3*$H$2',need:'$H$2',hint:'Multiply the sales (D3*E3) by $H$2.'},
+{l:'Intermediate',id:'if',t:'IF',why:'Returns one answer when a condition is true and another when it is false. Always put text in "quotes".',syn:'=IF(condition, value_if_true, value_if_false)',q:'Row 2: return "Achieved" if sales (D2*E2) are greater than or equal to Target, otherwise "Pending".',a:'=IF(D2*E2>=F2,"Achieved","Pending")',need:'IF',hint:'The condition is D2*E2>=F2'},
+{l:'Intermediate',id:'and',t:'AND and OR',why:'AND needs every condition to be true. OR needs at least one.',syn:'=IF(AND(test1, test2), "Yes", "No")',q:'Row 7: return "Bonus" if City is "Kanpur" and Units are above 300, otherwise "No".',a:'=IF(AND(B7="Kanpur",D7>300),"Bonus","No")',need:'AND',hint:'Put AND(B7="Kanpur", D7>300) inside IF.'},
+{l:'Intermediate',id:'countif',t:'COUNTIF',why:'Counts only the cells that meet a condition.',syn:'=COUNTIF(range, criteria)',q:'How many executives are in Bareilly?',a:'=COUNTIF(B2:B9,"Bareilly")',need:'COUNTIF',hint:'City is in column B.'},
+{l:'Intermediate',id:'sumif',t:'SUMIF',why:'Totals values based on a condition. Used daily in MIS reports.',syn:'=SUMIF(criteria_range, criteria, sum_range)',q:'What is the total Units for Lucknow?',a:'=SUMIF(B2:B9,"Lucknow",D2:D9)',need:'SUMIF',hint:'First the City range, then "Lucknow", then the Units range.'},
+{l:'Intermediate',id:'sumifs',t:'SUMIFS',why:'Totals with more than one condition. Note that sum_range comes first.',syn:'=SUMIFS(sum_range, range1, crit1, range2, crit2)',q:'How many "Cup" Units were sold in Bareilly?',a:'=SUMIFS(D2:D9,B2:B9,"Bareilly",C2:C9,"Cup")',need:'SUMIFS',hint:'D2:D9 first, then the City and Product conditions.'},
+{l:'Intermediate',id:'text',t:'Text functions',why:'LEFT, RIGHT and MID extract part of a text. PROPER, UPPER and TRIM clean up data.',syn:'=LEFT(text, count)   =PROPER(text)',q:'Get the first 2 letters of the Code in G2.',a:'=LEFT(G2,2)',need:'LEFT',hint:'LEFT(cell, 2)'},
+{l:'Intermediate',id:'join',t:'Joining text (&)',why:'Use & to join cells into one line. Put spaces and separators inside quotes.',syn:'=A2&" - "&B2',q:'Create "Amit - Bareilly" from row 2, with a capital first letter in the name.',a:'=PROPER(A2)&" - "&B2',need:'&',hint:'PROPER(A2) & " - " & B2'},
+{l:'Intermediate',id:'iferror',t:'IFERROR',why:'Show a clean message instead of #N/A or #DIV/0!.',syn:'=IFERROR(formula, value_if_error)',q:'Look up the City of "rahul" with VLOOKUP. Show "Not Found" if there is no match.',a:'=IFERROR(VLOOKUP("rahul",A2:B9,2,FALSE),"Not Found")',need:'IFERROR',hint:'IFERROR(VLOOKUP("rahul",A2:B9,2,FALSE), ...)'},
+{l:'Advanced',id:'vlookup',t:'VLOOKUP',why:'Searches the first column and returns a value from another column in the same row. FALSE at the end means exact match.',syn:'=VLOOKUP(lookup, table, column_number, FALSE)',q:'Find the Units for "sunita".',a:'=VLOOKUP("sunita",A2:D9,4,FALSE)',need:'VLOOKUP',hint:'Units is the 4th column of the A:D table.'},
+{l:'Advanced',id:'index',t:'INDEX + MATCH',why:'MATCH gives the position and INDEX returns the value at that position. Unlike VLOOKUP, it can also look to the left.',syn:'=INDEX(result_range, MATCH(lookup, search_range, 0))',q:'Find the name of the executive with Code "LK-105".',a:'=INDEX(A2:A9,MATCH("LK-105",G2:G9,0))',need:'MATCH',hint:'Search column G and return from column A.'},
+{l:'Advanced',id:'xlookup',t:'XLOOKUP',why:'A newer, simpler lookup. Available in Excel 2021 and Microsoft 365, not in older versions.',syn:'=XLOOKUP(lookup, search_range, result_range, "if not found")',q:'Find the City for Code "KN-104".',a:'=XLOOKUP("KN-104",G2:G9,B2:B9)',need:'XLOOKUP',hint:'Search G2:G9 and return from B2:B9.'},
+{l:'Advanced',id:'sumproduct',t:'SUMPRODUCT',why:'Multiplies two columns row by row and totals the result, without a helper column.',syn:'=SUMPRODUCT(range1, range2)',q:'Calculate the total sales (Units × Rate) of the whole team.',a:'=SUMPRODUCT(D2:D9,E2:E9)',need:'SUMPRODUCT',hint:'Give it the Units and Rate ranges.'},
+{l:'Advanced',id:'nested',t:'Nested IF',why:'An IF inside an IF gives more than two results. Check the highest condition first.',syn:'=IF(c1, "A", IF(c2, "B", "C"))',q:'For Units in D7: 300 or more is "A", 150 or more is "B", otherwise "C".',a:'=IF(D7>=300,"A",IF(D7>=150,"B","C"))',need:'IF',hint:'First D7>=300, then D7>=150 inside it.'},
+{l:'Practice in Excel',id:'filter',t:'Table, Sort and Filter',why:'A Table picks up new rows automatically and comes with filters.',steps:['Copy the practice data and paste it into A1 in Excel.','Click inside the data and press Ctrl+T.','Use the City filter to show only Lucknow.','Sort Units from Largest to Smallest.','Turn on Total Row in Table Design.']},
+{l:'Practice in Excel',id:'format',t:'Conditional Formatting and Validation',why:'Highlight important numbers and block wrong entries.',steps:['Select Units: Home > Conditional Formatting > Highlight Cells > Greater Than > 150.','Select the City column: Data > Data Validation > List.','In Source, type: Bareilly,Lucknow,Kanpur','Type "Delhi" in City and check that Excel blocks it.']},
+{l:'Practice in Excel',id:'pivot',t:'Pivot Table',why:'Summarise thousands of rows in a few clicks, without formulas.',steps:['Add a Sales column to the data: Units × Rate.','Insert > PivotTable > New Worksheet.','Put City in Rows and Sales in Values.','Put Product in Columns.','Add a Name slicer from PivotTable Analyze > Insert Slicer.']},
+{l:'Practice in Excel',id:'charts',t:'Charts',why:'Use a column chart to compare and a line chart to show change over time.',steps:['Click the City-wise sales Pivot.','Insert > Clustered Column Chart.','Give it a clear title such as "City-wise Sales".','Turn on Data Labels and remove extra gridlines.']},
+{l:'Practice in Excel',id:'pq',t:'Power Query',why:'Set up your monthly data cleaning once, then just Refresh.',steps:['Click inside the Table and choose Data > From Table/Range.','Name column: Transform > Format > Capitalize Each Word.','Code column: Split Column > By Delimiter (-).','Choose Home > Close & Load.','Add a new row to the source and press Data > Refresh All.']},
+{l:'Practice in Excel',id:'macro',t:'Macros (intro to VBA)',why:'Record a repetitive task once and run it with one click.',steps:['Turn on the Developer tab in File > Options > Customize Ribbon.','Choose Developer > Record Macro.','Bold the header, add a fill colour and AutoFit the columns.','Stop Recording and run the macro on a new sheet.','Save the file in .xlsm format.']},
+{l:'Practice in Excel',id:'project',t:'Final project: Sales Dashboard',why:'Combine everything you learned into one report that you can show in interviews.',steps:['Prepare at least 100 rows of sales data with a Date column.','Clean the data with Power Query.','Build Total Sales, Target and Achievement % KPIs with SUMIFS.','Add City-wise and Product-wise Pivot Charts.','Connect slicers to both Pivots and arrange everything on one sheet.']}
+];
+// two more questions per formula lesson: [question, answer, required, hint]
+const X={
+cells:[['Calculate the sales for row 5.','=D5*E5','','Units × Rate on row 5.'],['How much more is the Target than the sales in row 2? (Target minus sales)','=F2-D2*E2','','F2 minus (D2 × E2).']],
+sum:[['What is the total Target of the team?','=SUM(F2:F9)','SUM','Target is column F.'],['Find the total Units of rows 2 to 5 only.','=SUM(D2:D5)','SUM','The range is shorter this time.']],
+avg:[['What is the average Rate?','=AVERAGE(E2:E9)','AVERAGE','Rate is column E.'],['What is the average Target?','=AVERAGE(F2:F9)','AVERAGE','Target is column F.']],
+max:[['What is the highest Target?','=MAX(F2:F9)','MAX','Use MAX on column F.'],['What is the lowest number of Units?','=MIN(D2:D9)','MIN','Use MIN on column D.']],
+count:[['How many cells in column D (rows 2 to 9) contain numbers?','=COUNT(D2:D9)','COUNT','COUNT is made for numbers.'],['How many filled cells are in row 1 from A1 to I1?','=COUNTA(A1:I1)','COUNTA','Headings are text.']],
+abs:[['Calculate the commission for row 7. Keep H2 fixed.','=D7*E7*$H$2','$H$2','Sales of row 7 × $H$2.'],['Calculate the total commission on all sales. Keep H2 fixed.','=SUMPRODUCT(D2:D9,E2:E9)*$H$2','$H$2','Total sales × $H$2. SUMPRODUCT gives total sales.']],
+if:[['Row 7: return "High" if Units are above 200, otherwise "Low".','=IF(D7>200,"High","Low")','IF','Test D7>200.'],['Row 4: return the shortfall (Target minus sales) if sales are below Target, otherwise 0.','=IF(D4*E4<F4,F4-D4*E4,0)','IF','Test D4*E4<F4.']],
+and:[['Row 2: return "Yes" if City is "Kanpur" OR Product is "Cone", otherwise "No".','=IF(OR(B2="Kanpur",C2="Cone"),"Yes","No")','OR','Use OR inside IF.'],['Row 3: return "Check" if Units are above 100 AND Rate is below 50, otherwise "OK".','=IF(AND(D3>100,E3<50),"Check","OK")','AND','Use AND inside IF.']],
+countif:[['How many rows have the Product "Cup"?','=COUNTIF(C2:C9,"Cup")','COUNTIF','Product is column C.'],['How many executives sold more than 100 Units?','=COUNTIF(D2:D9,">100")','COUNTIF','Write the condition as ">100".']],
+sumif:[['What is the total Units for "Cone"?','=SUMIF(C2:C9,"Cone",D2:D9)','SUMIF','Condition range is column C.'],['What is the total Target for Kanpur?','=SUMIF(B2:B9,"Kanpur",F2:F9)','SUMIF','Sum column F.']],
+sumifs:[['How many "Cone" Units were sold in Lucknow?','=SUMIFS(D2:D9,B2:B9,"Lucknow",C2:C9,"Cone")','SUMIFS','Two conditions: City and Product.'],['Total Units in Bareilly where Units are above 100.','=SUMIFS(D2:D9,B2:B9,"Bareilly",D2:D9,">100")','SUMIFS','D2:D9 is both the sum range and a condition range.']],
+text:[['Get the last 3 characters of the Code in G3.','=RIGHT(G3,3)','RIGHT','RIGHT(cell, count)'],['Show the name in A4 in capital letters.','=UPPER(A4)','UPPER','UPPER(cell)']],
+join:[['Create "BR-101 / Cone" from row 2.','=G2&" / "&C2','&','Join G2, " / " and C2.'],['Create "Neha (Lucknow)" from row 3.','=PROPER(A3)&" ("&B3&")"','&','Brackets go inside quotes.']],
+iferror:[['Divide F2 by I2 (an empty cell). Show "No data" instead of the error.','=IFERROR(F2/I2,"No data")','IFERROR','IFERROR(F2/I2, ...)'],['Find the position of "Agra" in B2:B9 with MATCH. Show 0 if it is not there.','=IFERROR(MATCH("Agra",B2:B9,0),0)','IFERROR','Wrap MATCH inside IFERROR.']],
+vlookup:[['Find the City of "imran".','=VLOOKUP("imran",A2:B9,2,FALSE)','VLOOKUP','City is the 2nd column.'],['Find the Target of "kiran".','=VLOOKUP("kiran",A2:F9,6,FALSE)','VLOOKUP','Target is the 6th column.']],
+index:[['Find the position of "ravi" in the name list.','=MATCH("ravi",A2:A9,0)','MATCH','MATCH alone gives the position.'],['Find the name of the executive who sold the most Units.','=INDEX(A2:A9,MATCH(MAX(D2:D9),D2:D9,0))','INDEX','MATCH the MAX of column D.']],
+xlookup:[['Find the name for Code "BR-107".','=XLOOKUP("BR-107",G2:G9,A2:A9)','XLOOKUP','Return from column A.'],['Find the Units for Code "XX-000". Show "Missing" if not found.','=XLOOKUP("XX-000",G2:G9,D2:D9,"Missing")','XLOOKUP','The 4th input is the not-found message.']],
+sumproduct:[['Calculate the total sales of rows 2 to 4.','=SUMPRODUCT(D2:D4,E2:E4)','SUMPRODUCT','Use shorter ranges.'],['What is the average selling rate per Unit? (total sales ÷ total Units)','=SUMPRODUCT(D2:D9,E2:E9)/SUM(D2:D9)','SUMPRODUCT','Divide by SUM of Units.']],
+nested:[['Row 4: Rate 100 or more is "Premium", 25 or more is "Standard", otherwise "Economy".','=IF(E4>=100,"Premium",IF(E4>=25,"Standard","Economy"))','IF','Check E4>=100 first.'],['Row 3: sales at or above Target is "Achieved", at least 80% of Target is "Near", otherwise "Low".','=IF(D3*E3>=F3,"Achieved",IF(D3*E3>=F3*80%,"Near","Low"))','IF','Second test: D3*E3>=F3*80%.']]
+};
+L.forEach(x=>{if(!x.a)return;x.qs=[{q:x.q,a:x.a,need:x.need,hint:x.hint},...X[x.id].map(([q,a,need,hint])=>({q,a,need,hint}))]});
+// extra advanced lessons: inserted before the real-Excel section
+const ADV=[
+['countifs','COUNTIFS and AVERAGEIFS','Count or average rows that meet several conditions at once.','=COUNTIFS(range1, crit1, range2, crit2)',[
+ ['How many Bareilly executives sold more than 100 Units?','=COUNTIFS(B2:B9,"Bareilly",D2:D9,">100")','COUNTIFS','Condition pairs: City, then Units.'],
+ ['What is the average Units sold in Lucknow?','=AVERAGEIFS(D2:D9,B2:B9,"Lucknow")','AVERAGEIFS','The average range comes first.'],
+ ['How many "Cup" rows have a Target above 4000?','=COUNTIFS(C2:C9,"Cup",F2:F9,">4000")','COUNTIFS','Product and Target conditions.']]],
+['ifs','IFS','Write many conditions without nesting IF inside IF. Available in Excel 2019 and Microsoft 365.','=IFS(test1, result1, test2, result2, TRUE, default)',[
+ ['D3 Units: 200 or more is "Gold", 100 or more is "Silver", otherwise "Bronze".','=IFS(D3>=200,"Gold",D3>=100,"Silver",TRUE,"Bronze")','IFS','Use TRUE as the last test.'],
+ ['E2 Rate: above 100 is "Costly", otherwise "Cheap".','=IFS(E2>100,"Costly",TRUE,"Cheap")','IFS','Two pairs are enough.'],
+ ['F6 Target: 8000 or more is "L1", 5000 or more is "L2", otherwise "L3".','=IFS(F6>=8000,"L1",F6>=5000,"L2",TRUE,"L3")','IFS','Highest condition first.']]],
+['textjoin','TEXTJOIN','Join a whole range with a separator, skipping blank cells. Available in Excel 2019 and Microsoft 365.','=TEXTJOIN(separator, TRUE, range)',[
+ ['Join the names in A2:A4 with ", ".','=TEXTJOIN(", ",TRUE,A2:A4)','TEXTJOIN','The separator comes first.'],
+ ['Join the Codes in G2:G3 with " | ".','=TEXTJOIN(" | ",TRUE,G2:G3)','TEXTJOIN','Same pattern with column G.'],
+ ['Join the headings A1:C1 with "-".','=TEXTJOIN("-",TRUE,A1:C1)','TEXTJOIN','The range is across a row.']]]
+].map(([id,t,why,syn,qs])=>({l:'Advanced',id,t,why,syn,a:qs[0][1],qs:qs.map(([q,a,need,hint])=>({q,a,need,hint}))}));
+L.splice(L.findIndex(x=>!x.a),0,...ADV);
+// extra sheets and lessons
+const serial=(y,m,d)=>(Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/864e5;
+const SHEETS={
+ attendance:{g:[['Name','Mon','Tue','Wed','Thu','Fri'],['Asha','P','P','A','P','P'],['Vikram','A','P','P','P','A'],['Meena','P','P','P','P','P'],['Arjun','P','A','A','P','P']]},
+ salary:{g:[['Employee','Department','Basic','Bonus'],['E01','Sales',18000,1500],['E02','HR',22000,1000],['E03','Sales',20000,2500],['E04','Accounts',25000,1200],['E05','HR',19000,800]]},
+ stock:{g:[['Item','Opening','Received','Sold','Reorder level'],['Pen',200,100,260,50],['Notebook',150,50,90,60],['Marker',80,40,100,30],['Folder',60,0,45,20]]},
+ dates:{dates:[1,2],g:[['Order','Order date','Delivery date'],['O-1',serial(2026,1,5),serial(2026,1,12)],['O-2',serial(2026,2,18),serial(2026,2,21)],['O-3',serial(2026,3,30),serial(2026,4,9)],['O-4',serial(2026,11,25),serial(2026,12,2)]]}
+};
+const MORE=[
+['attendance','Attendance sheet','Count present and absent days, a very common office task. P is present and A is absent.','=COUNTIF(range, "P")',[
+ ['How many days was Asha present?','=COUNTIF(B2:F2,"P")','COUNTIF','Count "P" across row 2.'],
+ ['How many people were present on Tuesday?','=COUNTIF(C2:C5,"P")','COUNTIF','Tuesday is column C.'],
+ ['Row 3: return "Regular" if present 4 days or more, otherwise "Irregular".','=IF(COUNTIF(B3:F3,"P")>=4,"Regular","Irregular")','IF','Put COUNTIF inside IF.']]],
+['salary','Salary sheet','Totals and averages by department.','=SUMIF(dept_range, "Sales", pay_range)',[
+ ['What is the total pay (Basic + Bonus) of E01?','=C2+D2','','Add C2 and D2.'],
+ ['What is the total Basic of the Sales department?','=SUMIF(B2:B6,"Sales",C2:C6)','SUMIF','Condition range is column B.'],
+ ['What is the average Basic in HR?','=AVERAGEIF(B2:B6,"HR",C2:C6)','AVERAGEIF','Same input order as SUMIF.']]],
+['stock','Stock sheet','Closing stock = Opening + Received − Sold.','=B2+C2-D2',[
+ ['Find the closing stock of Pen.','=B2+C2-D2','','Opening + Received − Sold.'],
+ ['Row 4: return "Reorder" if closing stock is at or below the reorder level, otherwise "OK".','=IF(B4+C4-D4<=E4,"Reorder","OK")','IF','Compare closing stock with E4.'],
+ ['How many total pieces were sold?','=SUM(D2:D5)','SUM','Sold is column D.']]],
+['dates','Date functions','Excel stores a date as a number, so you can subtract one date from another.','=DAYS(end_date, start_date)   =MONTH(date)',[
+ ['How many days did order O-1 take to be delivered?','=DAYS(C2,B2)','DAYS','End date comes first.'],
+ ['Get the month number of the O-3 order date.','=MONTH(B4)','MONTH','MONTH(cell)'],
+ ['Get the year of the O-4 delivery date.','=YEAR(C5)','YEAR','YEAR(cell)']]]
+].map(([id,t,why,syn,qs])=>({l:'More practice',id,t,why,syn,sheet:id==='dates'?'dates':id,a:qs[0][1],qs:qs.map(([q,a,need,hint])=>({q,a,need,hint}))}));
+L.splice(L.findIndex(x=>!x.a),0,...MORE);
+const $=id=>document.getElementById(id);
+const run=makeEngine(DATA);
+const KEY='excel-abhyas';
+let done=new Set(),solved=new Set(),cur=0,qn=0;
+try{const s=JSON.parse(localStorage.getItem(KEY));done=new Set(s.done);solved=new Set(s.solved);cur=Math.max(0,L.findIndex(x=>x.id===s.at))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({done:[...done],solved:[...solved],at:L[cur].id}))}catch(e){}};
+function el(tag,attrs,...kids){const n=document.createElement(tag);Object.assign(n,attrs);n.append(...kids);return n}
+function nav(){
+  const box=$('list');box.textContent='';let lv='',ul;
+  L.forEach((x,i)=>{
+    if(x.l!==lv){lv=x.l;box.append(el('h2',{textContent:lv}));ul=el('ol',{start:i+1});box.append(ul)}
+    const b=el('button',{type:'button',onclick:()=>{go(i);$('lesson').scrollIntoView()}},el('span',{className:'tick',textContent:done.has(x.id)?'✓':String(i+1)}),x.t);
+    if(i===cur)b.setAttribute('aria-current','step');
+    if(done.has(x.id))b.className='ok';
+    ul.append(el('li',{},b));
+  });
+  const n=L.filter(x=>done.has(x.id)).length;
+  $('count').textContent=n+' / '+L.length+' lessons completed';
+  $('fill').style.width=(n/L.length*100)+'%';
+}
+const gridOf=k=>k?SHEETS[k].g:DATA;
+const engines={};
+const runner=k=>k?(engines[k]||(engines[k]=makeEngine(SHEETS[k].g))):run;
+function cellText(k,i,c,iso){
+  const v=gridOf(k)[i][c];if(v===undefined)return '';
+  if(!k&&c===7&&i===1)return '2%';
+  if(k&&i&&(SHEETS[k].dates||[]).includes(c)){const d=new Date(Date.UTC(1899,11,30)+v*864e5).toISOString().slice(0,10);return iso?d:d.split('-').reverse().join('-')}
+  return String(v);
+}
+function sheetTable(k){
+  const g=gridOf(k),t=el('table');
+  t.append(el('tr',{},el('th'),...g[0].map((_,c)=>el('th',{textContent:String.fromCharCode(65+c)}))));
+  g.forEach((r,i)=>t.append(el('tr',{},el('th',{textContent:i+1}),...g[0].map((_,c)=>el('td',{textContent:cellText(k,i,c),className:typeof r[c]==='number'&&i?'n':(i?'':'hd')})))));
+  return t;
+}
+function sheet(){$('sheet').textContent='';$('sheet').append(sheetTable(L[cur].sheet));$('raw').hidden=true;document.querySelectorAll('.copy').forEach(b=>b.textContent='Copy practice data')}
+const show=v=>typeof v==='boolean'?String(v).toUpperCase():typeof v==='number'?String(Math.round(v*10000)/10000):v;
+function msg(text,kind){const m=$('msg');m.textContent=text;m.className=kind||''}
+function check(){
+  const x=L[cur],p=x.qs[qn],f=$('formula').value.trim();
+  $('result').textContent='';
+  if(!f.startsWith('='))return msg('Start your formula with =.','bad');
+  const r=runner(x.sheet)(f);
+  if(r.error){$('result').textContent=r.error;return msg(why(f,p,x.sheet),'bad')}
+  $('result').textContent=show(r.value);
+  const want=runner(x.sheet)(p.a).value;
+  const same=typeof want==='number'?typeof r.value==='number'&&Math.abs(r.value-want)<1e-6:r.value===want;
+  if(!same)return msg(why(f,p,x.sheet),'bad');
+  const bare=f.toUpperCase().replace(/\s/g,'');
+  if(!/[A-H]\$?\d/.test(bare.replace(/"[^"]*"/g,'')))return msg('The value is right, but do not type the answer directly. Use cell references.','bad');
+  if(p.need){const n=p.need,ok=/^[A-Z]+$/.test(n)?bare.includes(n+'('):bare.includes(n);
+    if(!ok)return msg('The value is right. Now solve it using '+n+'.','bad')}
+  solved.add(x.id+qn);const all=x.qs.every((_,i)=>solved.has(x.id+i));if(all)done.add(x.id);save();nav();tabs();stats();badges();
+  msg(all?'Correct! Lesson completed. Now try these in real Excel too.':'Correct! Now try the next question.','good');
+}
+function go(i){
+  cur=i;const x=L[i];
+  $('level').textContent=x.l+' · Lesson '+(i+1);
+  $('title').textContent=x.t;$('why').textContent=x.why;
+  const f=!!x.a;
+  $('fx').hidden=!f;$('real').hidden=f;$('syn').hidden=!f;
+  if(f){$('syn').textContent=x.syn;const first=x.qs.findIndex((_,i)=>!solved.has(x.id+i));ask(Math.max(0,first))}
+  else{const s=$('steps');s.textContent='';x.steps.forEach(t=>s.append(el('li',{textContent:t})));mark()}
+  $('prev').disabled=i===0;$('next').disabled=i===L.length-1;
+  sheet();save();nav();
+}
+function tabs(){
+  const x=L[cur],box=$('tabs');box.textContent='';
+  x.qs.forEach((_,i)=>{const ok=solved.has(x.id+i),b=el('button',{type:'button',textContent:(ok?'✓ ':'')+'Question '+(i+1),onclick:()=>ask(i)});b.setAttribute('aria-pressed',i===qn);box.append(b)});
+}
+function ask(i){
+  qn=i;const p=L[cur].qs[i];
+  $('q').textContent=p.q;$('formula').value='';$('result').textContent='';msg('');
+  $('hint').hidden=true;$('hint').textContent=p.hint;$('ans').hidden=true;$('ans').textContent=p.a;tabs();
+}
+function mark(){const d=done.has(L[cur].id);$('mark').textContent=d?'✓ Completed (press to undo)':'I did this in Excel'}
+$('form').addEventListener('submit',e=>{e.preventDefault();check()});
+$('hintb').onclick=()=>$('hint').hidden=!$('hint').hidden;
+$('ansb').onclick=()=>$('ans').hidden=!$('ans').hidden;
+$('mark').onclick=()=>{const id=L[cur].id;done.has(id)?done.delete(id):done.add(id);save();nav();mark()};
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{
+  const k=L[cur].sheet,text=gridOf(k).map((r,i)=>gridOf(k)[0].map((_,c)=>cellText(k,i,c,true)).join('\t')).join('\n');
+  const fail=()=>{const a=$('raw');a.hidden=false;a.value=text;a.select();b.textContent='Copy from the box below'};
+  try{navigator.clipboard.writeText(text).then(()=>b.textContent='Copied',fail)}catch(e){fail()}
+});
+go(cur);
+const ALL=L.filter(x=>x.a).flatMap(x=>x.qs.map((p,i)=>({...p,key:x.id+i,lesson:x.t,sheet:x.sheet})));
+const RANKS=[[0,'Beginner'],[100,'Explorer'],[250,'Analyst'],[450,'Pro'],[ALL.length*10,'Excel Master']];
+function stats(){
+  const xp=solved.size*10;let r=0;RANKS.forEach((k,i)=>{if(xp>=k[0])r=i});
+  $('rank').textContent=RANKS[r][1];$('xp').textContent=xp+' XP'+(RANKS[r+1]?' · '+(RANKS[r+1][0]-xp)+' to '+RANKS[r+1][1]:'');
+}
+// hero demo: real formulas, computed by the same engine
+const DEMO=['=SUM(D2:D9)','=VLOOKUP("sunita",A2:D9,4,FALSE)','=SUMIF(B2:B9,"Lucknow",D2:D9)','=PROPER(A2)&" - "&B2'];
+let di=0,ci=0;
+function demo(){
+  const f=DEMO[di];$('dtype').textContent=f.slice(0,++ci);
+  if(ci<f.length){$('dout').textContent='…';return setTimeout(demo,55)}
+  $('dout').textContent=show(run(f).value);ci=0;di=(di+1)%DEMO.length;setTimeout(demo,2200);
+}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){$('dtype').textContent=DEMO[0];$('dout').textContent=show(run(DEMO[0]).value)}else demo();
+$('start').onclick=()=>$('lesson').scrollIntoView({behavior:'smooth'});
+// playground
+$('play').addEventListener('submit',e=>{e.preventDefault();const f=$('pf').value.trim();if(!f)return;const steps=[],r=run(f,steps);$('pout').textContent=r.error||show(r.value);$('psteps').textContent='';[...new Set(steps)].forEach(t=>$('psteps').append(el('li',{textContent:t})));if(r.error)$('psteps').append(el('li',{textContent:why(f.startsWith('=')?f:'='+f,{a:''})}))});
+// 60 second challenge
+let timer=null,score=0,left=0,now=null,best=0;
+try{best=+localStorage.getItem(KEY+'-best')||0}catch(e){}
+const bestText=()=>$('best').textContent='Best score: '+best;
+function nextQ(){let n;do{n=ALL[Math.floor(Math.random()*42)]}while(now&&n.key===now.key);now=n;$('cq').textContent=n.q;$('cf').value='';$('cf').focus({preventScroll:true})}
+function stop(){
+  clearInterval(timer);timer=null;$('game').hidden=true;$('go').hidden=false;$('go').textContent='Play again';
+  if(score>best){best=score;try{localStorage.setItem(KEY+'-best',best)}catch(e){}}
+  bestText();$('cmsg').textContent='Time up! You solved '+score+'.';
+}
+$('go').onclick=()=>{score=0;left=60;$('go').hidden=true;$('game').hidden=false;$('cmsg').textContent='';$('time').textContent='60s · Score 0';nextQ();
+  timer=setInterval(()=>{$('time').textContent=--left+'s · Score '+score;if(left<=0)stop()},1000)};
+$('cform').addEventListener('submit',e=>{e.preventDefault();if(!timer)return;const f=$('cf').value.trim(),r=run(f),want=run(now.a).value;
+  const ok=f.startsWith('=')&&/[A-I]\$?\d/i.test(f)&&!r.error&&(typeof want==='number'?Math.abs(r.value-want)<1e-6:r.value===want);
+  if(ok){score++;$('cmsg').textContent='Correct!';$('time').textContent=left+'s · Score '+score;nextQ()}else $('cmsg').textContent='Not yet. Try again or skip.'});
+$('skip').onclick=nextQ;
+$('csheet').append(sheetTable());
+bestText();stats();
+if($('welcome').showModal)$('welcome').showModal();
+const same=(f,p,sheet)=>{
+  const eng=runner(sheet),r=eng(f),want=eng(p.a).value,bare=f.toUpperCase().replace(/\s/g,'');
+  if(!f.startsWith('=')||r.error||!/[A-I]\$?\d/.test(bare.replace(/"[^"]*"/g,'')))return false;
+  if(p.need&&!bare.includes(/^[A-Z]+$/.test(p.need)?p.need+'(':p.need))return false;
+  return typeof want==='number'?typeof r.value==='number'&&Math.abs(r.value-want)<1e-6:r.value===want;
+};
+const store=(k,d)=>{try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+let daily=store('-daily',{last:'',streak:0}),bestTest=store('-test',0);
+// badges
+function badges(){
+  const has=(...ids)=>ids.every(i=>done.has(i));
+  const list=[['First formula',solved.size>0],['Basics done',L.filter(x=>x.l==='Basic').every(x=>done.has(x.id))],['Lookup Expert',has('vlookup','index','xlookup')],['3-day streak',daily.streak>=3],['7-day streak',daily.streak>=7],['Test passed (70%+)',bestTest>=14],['Course complete',L.every(x=>done.has(x.id))]];
+  const box=$('badges');box.textContent='';
+  list.forEach(([n,ok])=>box.append(el('li',{textContent:(ok?'🏅 ':'🔒 ')+n,className:ok?'got':''})));
+}
+// daily challenge
+const dayKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function dailySetup(){
+  const now=new Date(),today=dayKey(now),yest=dayKey(new Date(now.getFullYear(),now.getMonth(),now.getDate()-1));
+  if(daily.last!==today&&daily.last!==yest)daily.streak=0;
+  const p=ALL[(serial(now.getFullYear(),now.getMonth()+1,now.getDate())*7)%66];
+  $('dq').textContent=p.q;$('streak').textContent='🔥 Streak: '+daily.streak+(daily.last===today?' · Done for today':'');
+  $('dform').onsubmit=e=>{e.preventDefault();
+    if(!same($('df').value.trim(),p,p.sheet)){$('dmsg').textContent=why($('df').value.trim(),p,p.sheet);return}
+    if(daily.last!==today){daily={last:today,streak:daily.streak+1};put('-daily',daily)}
+    $('dmsg').textContent='Correct! Come back tomorrow.';$('streak').textContent='🔥 Streak: '+daily.streak+' · Done for today';badges()};
+}
+// final test
+let T=[],ti=0,ts=0,weak=new Set();
+function testQ(){const p=T[ti];$('tn').textContent='Question '+(ti+1)+' of '+T.length+' · '+p.lesson;$('tq').textContent=p.q;$('tf').value='';
+  $('tsheet').textContent='';$('tsheet').append(sheetTable(p.sheet))}
+function answer(f){
+  if(same(f,T[ti],T[ti].sheet))ts++;else weak.add(T[ti].lesson);
+  if(++ti<T.length)return testQ();
+  $('trun').hidden=true;$('tcard').hidden=false;$('tstart').hidden=false;$('tstart').textContent='Retake test';
+  if(ts>bestTest){bestTest=ts;put('-test',ts)}
+  const strong=[...new Set(T.map(p=>p.lesson))].filter(l=>!weak.has(l));
+  put('-report',{name:store('-name',''),score:ts,strong,weak:[...weak],date:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'})});
+  $('tname').hidden=false;$('tcard').hidden=true;report();
+  const pct=Math.round(ts/T.length*100);
+  $('tscore').textContent=ts+' / '+T.length+' ('+pct+'%)';
+  $('tgrade').textContent=pct>=90?'Excellent':pct>=70?'Good, you passed':pct>=40?'Keep practising':'Revise the lessons and try again';
+  $('tweak').textContent=weak.size?'Revise: '+[...weak].join(', '):'No weak topics.';badges();
+}
+$('tstart').onclick=()=>{
+  const name=$('tname').value.trim();if(!name){$('tname').placeholder='Please enter your name first';$('tname').focus();return}
+  put('-name',name);$('cards').hidden=true;$('tname').hidden=true;const pool=[...ALL];for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  T=pool.slice(0,20);ti=ts=0;weak=new Set();$('tstart').hidden=true;$('tcard').hidden=true;$('trun').hidden=false;testQ()};
+$('tform').addEventListener('submit',e=>{e.preventDefault();const f=$('tf').value.trim();if(f)answer(f)});
+$('tskip').onclick=()=>answer('');
+$('tname').value=store('-name','');
+// theme
+const root=document.documentElement;
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const label=()=>$('theme').textContent=isDark()?'☀️ Light':'🌙 Dark';
+const saved=store('-theme','');if(saved)root.dataset.theme=saved;label();
+$('theme').onclick=()=>{root.dataset.theme=isDark()?'light':'dark';put('-theme',root.dataset.theme);label()};
+$('dsheet').append(sheetTable());
+dailySetup();badges();
+// smart mistake help
+function why(f,p,sheet){
+  if(!f.startsWith('='))return 'Start your formula with =.';
+  const bare=f.replace(/"[^"]*"/g,'""').toUpperCase();
+  if((f.match(/"/g)||[]).length%2)return 'A quote mark " is missing.';
+  const o=(bare.match(/\(/g)||[]).length,c=(bare.match(/\)/g)||[]).length;
+  if(o!==c)return o>c?'A closing bracket ) is missing.':'There is an extra closing bracket ).';
+  const eng=runner(sheet),r=eng(f);
+  if(r.error==='#NAME?')return 'Check the spelling of the function name, and put text in "quotes".';
+  if(r.error==='#N/A')return '#N/A: the lookup value was not found. Check spelling and the search range.';
+  if(r.error==='#DIV/0!')return '#DIV/0!: you are dividing by zero or an empty cell.';
+  if(r.error==='#USE FALSE')return 'Add FALSE as the last input of VLOOKUP for an exact match.';
+  if(r.error==='#USE 0')return 'Add 0 as the last input of MATCH for an exact match.';
+  if(r.error)return r.error+': check commas, colons and the order of inputs.';
+  if(p.need&&p.need.includes('$')&&!bare.includes(p.need))return 'Fix the cell with $ signs: '+p.need;
+  if(p.need&&!bare.includes(p.need))return 'Use '+p.need+' for this question.';
+  if(!/[A-I]\$?\d/.test(bare))return 'Use cell addresses instead of typing values.';
+  const refs=s=>(s.replace(/"[^"]*"/g,'').replace(/\$/g,'').toUpperCase().match(/[A-I]\d+(:[A-I]\d+)?/g)||[]).sort().join();
+  if(refs(f)!==refs(p.a))return 'Check your cells or range. Compare the column letters and row numbers with the question.';
+  return 'The cells look right. Check the condition, operator or order of inputs.';
+}
+// fix the formula: [broken, correct, task, required]
+const FIX=[
+['=SUM(D2:D8)','=SUM(D2:D9)','Total Units of the whole team.','SUM'],
+['=AVERAGE(D2:D9','=AVERAGE(D2:D9)','Average Units.','AVERAGE'],
+['=COUNTIF(B2:B9,Bareilly)','=COUNTIF(B2:B9,"Bareilly")','Count executives in Bareilly.','COUNTIF'],
+['=SUMIF(D2:D9,"Lucknow",B2:B9)','=SUMIF(B2:B9,"Lucknow",D2:D9)','Total Units of Lucknow.','SUMIF'],
+['=VLOOKUP("sunita",A2:D9,3,FALSE)','=VLOOKUP("sunita",A2:D9,4,FALSE)','Units of sunita.','VLOOKUP'],
+['=IF(D2*E2>=F2,"Pending","Achieved")','=IF(D2*E2>=F2,"Achieved","Pending")','"Achieved" when row 2 sales reach the Target.','IF'],
+['=D3*E3*H3','=D3*E3*$H$2','Commission of row 3 with a fixed rate cell.','$H$2'],
+['=SUMIFS(B2:B9,"Bareilly",D2:D9)','=SUMIFS(D2:D9,B2:B9,"Bareilly")','Total Units of Bareilly using SUMIFS.','SUMIFS']
+].map(([bad,a,q,need])=>({bad,a,q,need}));
+// office missions: [question, answer, required]
+const MISSIONS=[
+{name:'Boss needs a sales report',story:'Your manager wants the numbers before the 10:30 meeting.',steps:[
+['Total sales of the team (Units × Rate).','=SUMPRODUCT(D2:D9,E2:E9)','SUMPRODUCT'],
+['Total Target of the team.','=SUM(F2:F9)','SUM'],
+['Achievement: total sales divided by total Target.','=SUMPRODUCT(D2:D9,E2:E9)/SUM(F2:F9)','SUM'],
+['Name of the executive with the most Units.','=INDEX(A2:A9,MATCH(MAX(D2:D9),D2:D9,0))','INDEX'],
+['Total Units sold in Lucknow.','=SUMIF(B2:B9,"Lucknow",D2:D9)','SUMIF']]},
+{name:'Bareilly city review',story:'The area head is asking about Bareilly only.',steps:[
+['How many executives work in Bareilly?','=COUNTIF(B2:B9,"Bareilly")','COUNTIF'],
+['Total Units sold in Bareilly.','=SUMIF(B2:B9,"Bareilly",D2:D9)','SUMIF'],
+['Average Units in Bareilly.','=AVERAGEIF(B2:B9,"Bareilly",D2:D9)','AVERAGEIF'],
+['Total Target of Bareilly.','=SUMIF(B2:B9,"Bareilly",F2:F9)','SUMIF']]}
+];
+let fi=0,mi=0,ms=0;
+function fixQ(){const p=FIX[fi];$('xn').textContent='Puzzle '+(fi+1)+' of '+FIX.length;$('xq').textContent='Task: '+p.q;$('xf').value=p.bad;$('xmsg').textContent=''}
+$('xform').addEventListener('submit',e=>{e.preventDefault();const p=FIX[fi],f=$('xf').value.trim();$('xmsg').textContent=same(f,p)?'Fixed! Well done.':why(f,p)});
+$('xnext').onclick=()=>{fi=(fi+1)%FIX.length;fixQ()};
+function missionQ(){
+  const m=MISSIONS[mi],s=m.steps[ms];$('mstory').textContent=m.story;
+  $('mq').textContent=s?'Step '+(ms+1)+' of '+m.steps.length+': '+s[0]:'🎉 Mission complete!';$('mform').hidden=!s;$('mf').value='';$('mmsg').textContent='';
+}
+MISSIONS.forEach((m,i)=>$('mpick').append(el('option',{value:i,textContent:m.name})));
+$('mpick').onchange=()=>{mi=+$('mpick').value;ms=0;$('mreport').textContent='';missionQ()};
+$('mform').addEventListener('submit',e=>{e.preventDefault();const s=MISSIONS[mi].steps[ms],p={q:s[0],a:s[1],need:s[2]},f=$('mf').value.trim();
+  if(!same(f,p)){$('mmsg').textContent=why(f,p);return}
+  $('mreport').append(el('li',{textContent:s[0]+' = '+show(run(f).value)}));ms++;missionQ()});
+// skill report card and badge card
+function report(){
+  const r=store('-report',null);$('cards').hidden=!r;if(!r)return;
+  $('rname').textContent=$('bname').textContent=r.name;
+  $('rscore').textContent=r.score+' / 20';$('bscore').textContent='Final test score: '+r.score+' / 20';
+  $('rdate').textContent=r.date;$('rfill').style.width=(r.score*5)+'%';
+  $('btitle').textContent=r.score>=18?'Excel Master':r.score>=14?'Formula Pro':r.score>=8?'Rising Analyst':'Excel Starter';
+  [['rstrong',r.strong,'Keep practising to build strong topics'],['rweak',r.weak,'No weak topics in this test']].forEach(([id,list,none])=>{
+    $(id).textContent='';(list.length?list:[none]).forEach(t=>$(id).append(el('li',{textContent:t})))});
+}
+$('sheet2').append(sheetTable());
+fixQ();missionQ();report();
+// top menu: group the existing sections into four tabs
+const TABS=['learn','practice','test','resources'];
+(()=>{
+  const wrap=document.querySelector('.wrap'),foot=wrap.querySelector(':scope>footer');
+  const P={};TABS.forEach(id=>{P[id]=el('div',{id:'panel-'+id});wrap.insertBefore(P[id],foot)});
+  const up=id=>$(id).closest('.two');
+  const daily=up('dq'),badgeCard=$('badges').closest('.card'),testCard=$('tstart').closest('.card'),refs=wrap.querySelector('details>summary')&&[...wrap.querySelectorAll(':scope>.two')].pop();
+  P.learn.append(wrap.querySelector(':scope>.grid'));
+  P.test.append(testCard,badgeCard);badgeCard.classList.add('gap');
+  daily.classList.add('one');
+  P.practice.append(up('go'),daily,up('xq'));
+  P.resources.append(refs);
+})();
+function openTab(id){
+  if(!TABS.includes(id))id='learn';
+  TABS.forEach(t=>{$('panel-'+t).hidden=t!==id;$('tab-'+t).setAttribute('aria-selected',t===id)});
+}
+TABS.forEach(t=>$('tab-'+t).onclick=()=>{openTab(t);try{history.replaceState(null,'','#'+t)}catch(e){}});
+addEventListener('hashchange',()=>openTab(location.hash.slice(1)));
+$('start').onclick=()=>{$('tab-learn').click();$('lesson').scrollIntoView({behavior:'smooth'})};
+openTab(location.hash.slice(1));
+</script>
+
+</body>
+</html>
