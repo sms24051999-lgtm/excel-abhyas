@@ -129,28 +129,203 @@ button.qok{border-color:var(--accent);background:var(--soft);font-weight:700}but
 @keyframes rise{to{transform:translateY(-115vh) rotate(8deg)}}
 @media (prefers-reduced-motion:reduce){.floaters{display:none}}
 body{isolation:isolate}
+.hero .reel{flex:1 1 300px;position:relative;aspect-ratio:16/11;min-height:230px;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 20% 15%,#1b8a5f,#07281b 70%);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px 16px 46px;text-align:center;opacity:0;visibility:hidden;transform:scale(1.08);transition:opacity .7s,transform .7s,visibility .7s}
+.scene.on{opacity:1;visibility:visible;transform:none}
+header .scene p{margin:0}header .scene .big{font:700 clamp(26px,6vw,38px)/1.15 'Space Grotesk',system-ui,sans-serif}.scene em{font-style:normal;color:#ffd75e}header .scene .cap{font-weight:600;color:#ffd75e}
+.scene .demo{width:100%;padding:10px;text-align:left}
+.cells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);opacity:.22}.cells i{border:1px solid #bff0d6}.scene.on .cells i{animation:glow 2.4s var(--d) infinite}@keyframes glow{40%{background:#ffd75e}}
+.scene .big{position:relative}
+.chart{display:flex;align-items:flex-end;gap:12px;height:110px;width:80%;border-bottom:3px solid #fff}.chart span{flex:1;height:var(--h);background:linear-gradient(#ffd75e,#e0a21c);border-radius:6px 6px 0 0;transform-origin:bottom}.scene.on .chart span{animation:grow 1.1s var(--d) both cubic-bezier(.2,.9,.3,1.3)}@keyframes grow{from{transform:scaleY(0)}}
+.keys{display:flex;gap:10px}.keys b{background:#fff;color:#14231b;border-radius:10px;padding:12px 16px;border-bottom:6px solid #b9c9bf}.scene.on .keys b{animation:press 1.8s var(--d) infinite}@keyframes press{30%{transform:translateY(5px);border-bottom-width:2px;background:#ffd75e}}
+.rbars{position:absolute;top:8px;left:10px;right:10px;display:flex;gap:4px;z-index:2}.rbars i{flex:1;height:3px;background:rgba(255,255,255,.28);border-radius:2px;overflow:hidden;position:relative}.rbars i::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}.rbars i.full::after{transform:none}.rbars i.run::after{animation:fill 4.5s linear both}@keyframes fill{to{transform:none}}
+.rctl{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;z-index:2}.rctl button{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff;padding:3px 10px}
+.reel.stopped *{animation:none!important}
+.search{margin-top:20px}.search .fin{width:100%}.search+.grid{margin-top:8px}
+a.btn{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:7px 14px;color:var(--fg);background:var(--panel);text-decoration:none}
+#fbtext,#shraw{width:100%;min-height:80px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px}
 @media (max-width:720px){.two{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}nav{order:2}}
+
+.rtabs,.rtools,.rbtns{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:center}
+.rtabs{border-bottom:3px solid var(--accent);padding-bottom:8px}
+#toolsec button[aria-pressed="true"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.rinfo{background:var(--soft);border-radius:10px;padding:12px}
+.rinfo h3{margin:0}
+.rscroll{overflow-x:auto}
+#rsheet table{border-collapse:collapse;background:#fff;color:#14231b;min-width:300px}
+#rsheet td,#rsheet th{border:1px solid #c9d3cd;padding:6px 10px;white-space:nowrap;font-size:14px}
+#rsheet th{background:#e8eeea;font-weight:600}
+#rsheet table.nogrid td{border-color:transparent}
+.rnote{font-weight:600}
+.rchart{display:flex;gap:14px;align-items:flex-end;height:130px;margin:22px 0 28px}
+.rchart span{width:48px;background:var(--accent);position:relative;border-radius:4px 4px 0 0}
+.rchart em{position:absolute;top:-20px;width:100%;text-align:center;font-style:normal;font-size:12px}
+.rchart small{position:absolute;bottom:-20px;width:100%;text-align:center;font-size:11px}
+.paper{display:inline-block;margin-top:10px;padding:24px 40px;background:#fff;color:#222;border:1px solid #999;box-shadow:3px 3px 0 #0003}
+.flab{overflow-x:auto;padding:14px;background:#d9e0dc;border-radius:10px}
+#fcell{display:inline-block;border:2px solid #0f6b41;padding:8px 14px;white-space:nowrap}
+/* creator card */
+#about{overflow-x:hidden}
+#about[open]{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.ring{width:max-content;margin:0 auto 14px;padding:5px;border-radius:50%;background:conic-gradient(#ffd75e,#7dffb8,#fff,#ffd75e)}
+.ring .photo{margin:0!important;display:block}
+#wname span{display:inline-block;animation:rise .6s both;animation-delay:var(--d)}
+#wname span.sp{width:.3em}
+@keyframes rise{from{transform:translateY(18px);opacity:0}}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.chips b{border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:500}
+@media (prefers-reduced-motion:reduce){#about[open],#wname span{animation:none}}
+.ring{display:flex!important;width:max-content!important;height:max-content!important;line-height:0}
+.ring .photo{width:128px;height:128px;box-sizing:border-box;flex:none}
+.ring .photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;margin:0;display:block}
+
+.gstat{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:1.1rem}
+.gbar{height:10px;background:var(--soft);border-radius:99px;margin:8px 0;overflow:hidden}
+.gbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#ffd75e);transition:width .6s}
+.gmap{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:10px 0}
+.gmap button{padding:8px 0;font-size:12px}
+.gmap button[aria-pressed="true"]{outline:3px solid #ffb800}
+.gmap button:disabled{opacity:.5}
+.boss{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:14px;margin:10px 0}
+.boss span{font-size:38px;line-height:1}
+.boss p{margin:4px 0 0}
+.gbtn{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
+.gclock{font-weight:700;margin:8px 0}
+.gtab{border-collapse:collapse;background:#fff;color:#14231b}
+.gtab td,.gtab th{border:1px solid #c9d3cd;padding:9px 9px;font-size:14px;white-space:nowrap}
+.gtab th{background:#e8eeea}
+.gtab td{cursor:pointer}
+.gtab td.on{background:#ffd75e;outline:2px solid #a67c00}
+.ginput{width:100%;box-sizing:border-box;margin-top:10px;padding:10px;font:16px monospace;border:2px solid var(--accent);border-radius:8px;background:var(--panel);color:var(--fg)}
+.win{position:relative;overflow:hidden;text-align:center;padding:26px 12px;border:2px solid #ffb800;border-radius:16px;margin-top:10px}
+.gs{font-size:30px;margin:6px}
+.win code{overflow-wrap:anywhere}
+.burst i{position:absolute;left:var(--x);top:-30px;font-style:normal;animation:fall 1.8s var(--d) ease-in both;pointer-events:none}
+@keyframes fall{to{transform:translateY(300px) rotate(260deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.burst{display:none}}
+@media (max-width:759px){.menu{display:flex!important;overflow-x:auto;scrollbar-width:thin}.menu button{flex:0 0 auto;padding:9px 12px;font-size:13px}}
+@media (min-width:760px){.menu{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+
+#splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 35%,#1b8a5f,#04170f 75%);display:grid;place-items:center;overflow:hidden;cursor:pointer;animation:bye .5s 3.6s forwards}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+.sgrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr}
+.sgrid i{border:1px solid rgba(190,240,214,.16);animation:cell 2s var(--d) infinite}
+@keyframes cell{30%{background:rgba(125,255,184,.22)}}
+.smid{position:relative;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px}
+.sbars{display:flex;align-items:flex-end;gap:10px;height:120px}
+.sbars span{width:26px;height:var(--h);background:linear-gradient(#ffe58f,#e0a21c);border-radius:6px 6px 0 0;transform-origin:bottom;animation:grow .7s var(--d) both cubic-bezier(.2,1.4,.4,1)}
+@keyframes grow{from{transform:scaleY(0)}}
+.smid b{font:700 clamp(30px,9vw,54px) 'Space Grotesk',system-ui,sans-serif;animation:up .8s 1.2s both}
+.smid em{font:600 14px monospace;font-style:normal;color:#ffd75e;white-space:nowrap;overflow:hidden;width:30ch;max-width:30ch;animation:typing 1.4s 1.8s both steps(30)}
+.smid small{opacity:.7;margin-top:14px}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@keyframes typing{from{width:0}}
+.morph{display:grid;font:700 clamp(32px,9vw,48px) 'Space Grotesk',system-ui,sans-serif;color:#fff}
+.morph b{grid-area:1/1;opacity:0}
+.scene.on .morph b{animation:morph 4s infinite}
+.morph b:nth-child(2){animation-delay:1s!important;color:#ffd75e}.morph b:nth-child(3){animation-delay:2s!important}.morph b:nth-child(4){animation-delay:3s!important;color:#7dffb8}
+@keyframes morph{0%{opacity:0;transform:scale(.6)}6%,22%{opacity:1;transform:none}28%,100%{opacity:0}}
+.reel.stopped .morph b:first-child{opacity:1}
+.donut{width:110px;height:110px;border-radius:50%;background:conic-gradient(#ffd75e 0 45%,#7dffb8 45% 75%,#fff 75%);-webkit-mask:radial-gradient(circle,transparent 38%,#000 39%);mask:radial-gradient(circle,transparent 38%,#000 39%)}
+.scene.on .donut{animation:spin 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes spin{from{transform:rotate(-270deg) scale(.4)}}
+.fstage{background:radial-gradient(circle at 20% 10%,#1b8a5f,#07281b 75%);color:#fff;border-radius:14px;padding:16px;text-align:center;min-height:230px}
+.fstage small{color:#ffd75e;font-weight:600}
+.fvals{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.fvals span{background:#fff;color:#14231b;border-radius:10px;padding:8px 14px;min-width:96px}
+.fvals em{display:block;font-size:11px;font-style:normal;color:#53665b}
+.fvals b{font:700 18px monospace;white-space:pre}
+.fvals i{font-style:normal;font-size:22px}
+.fstage.go .fvals span:last-child{animation:pop .6s .25s both}
+.fstage.go .fvals i,.fstage.go p{animation:up .5s both}
+.fstage kbd{border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:2px 8px}
+.fline{height:4px;background:rgba(255,255,255,.2);margin-top:14px;border-radius:2px;overflow:hidden}
+.fline u{display:block;height:100%;background:#ffd75e;width:0}
+.fstage.run .fline u{animation:typing 3.5s linear both;width:100%}
+@media (prefers-reduced-motion:reduce){#splash{display:none}.fstage *,.donut,.morph b{animation:none!important}.morph b:first-child{opacity:1}}
+
+.acard{margin-top:14px}.acard>summary{font-weight:700;font-size:1.1rem;cursor:pointer}
+.acard label{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}
+.acard input[type=number]{width:90px;padding:6px;font:inherit;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px}
+.atab{border-collapse:collapse;margin:8px 0;background:#fff;color:#14231b}
+.atab td,.atab th{border:1px solid #c9d3cd;padding:5px 10px;font-size:13px;white-space:nowrap}.atab th{background:#e8eeea}
+.atab .pre{white-space:pre;font-family:monospace}
+.achart{width:100%;max-width:460px;display:block;background:#fff;border-radius:10px;padding:8px 0}.achart text{font-size:11px;fill:#14231b}
+.acard pre{overflow-x:auto;background:#0b2418;color:#d8ffe9;padding:10px;border-radius:8px;font-size:12.5px}
+.sby{color:#fff;letter-spacing:.14em;text-transform:uppercase;font-size:12px;animation:up .8s 1.5s both}
+.cmsg{font-style:italic}
+.cstats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.cstats span{border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px;font-size:12px;background:rgba(255,255,255,.08)}
+.cstats b{display:block;font-size:22px;color:#ffd75e}
+.sig{text-align:center;border-radius:16px;padding:22px 14px;margin-bottom:14px;color:#fff;background:linear-gradient(135deg,#0b5233,#12805a);border:2px solid #ffd75e}
+.sig small,.sig b,.sig em{display:block}
+.sig small{text-transform:uppercase;letter-spacing:.2em;font-size:11px;opacity:.85}
+.sig b{font:700 clamp(22px,7vw,32px)/1.25 'Space Grotesk',system-ui,sans-serif;background:linear-gradient(90deg,#fff,#ffd75e,#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.sig em{font-style:normal;font-size:13px;margin-bottom:12px;color:#d8ffe9}
+.sig button{background:#ffd75e;border-color:#ffd75e;color:#14231b;font-weight:600}
+@media (prefers-reduced-motion:reduce){.sig b{animation:none}}
+
+#bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#bgfx i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.28;animation:drift 22s ease-in-out infinite alternate}
+#bgfx i:nth-of-type(1){left:-25vmax;top:-20vmax;background:radial-gradient(circle,#2fbf7f,transparent 65%)}
+#bgfx i:nth-of-type(2){right:-30vmax;top:25vh;background:radial-gradient(circle,#ffd75e,transparent 65%);animation-delay:-8s}
+#bgfx i:nth-of-type(3){left:5vw;bottom:-35vmax;background:radial-gradient(circle,#3aa0d8,transparent 65%);animation-delay:-15s}
+@keyframes drift{to{transform:translate(14vw,10vh) scale(1.2)}}
+#bgfx span{position:absolute;bottom:-40px;font:700 15px monospace;color:var(--accent);opacity:.2;white-space:nowrap;animation:float var(--t) var(--d) linear infinite}
+@keyframes float{to{transform:translateY(-115vh) rotate(25deg)}}
+.vplayer{background:radial-gradient(circle at 20% 10%,#176b49,#04170f 80%);color:#fff;border-radius:16px;padding:14px;box-shadow:0 12px 30px #0005}
+.vplayer:fullscreen{border-radius:0;display:flex;flex-direction:column;justify-content:center;overflow:auto;font-size:1.25rem}
+.vtitle{color:#ffd75e;font-weight:700}
+.vfx{display:flex;gap:8px;background:#fff;color:#14231b;border-radius:8px;padding:8px;margin:10px 0;font-family:monospace;min-height:1.4em;overflow-x:auto;white-space:nowrap}
+#tvgrid{overflow-x:auto;min-height:230px}
+#tvgrid table{border-collapse:collapse;margin:0 auto;background:#fff;color:#14231b}
+#tvgrid td,#tvgrid th{border:1px solid #c9d3cd;padding:7px 12px;font-size:.9em;white-space:nowrap;min-width:48px;height:1.4em}
+#tvgrid th{background:#e8eeea}
+#tvgrid td.hl{background:#ffe58f;box-shadow:inset 0 0 0 2px #c28a00;animation:blink 1s 2}
+#tvgrid td.new{animation:pop .6s}
+@keyframes blink{50%{background:#fff}}
+.vplayer .vcap{text-align:center;font-size:1.1em;font-weight:600;min-height:3.2em}
+.vbar{height:5px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden}.vbar i{display:block;height:100%;background:#ffd75e;transition:width .5s}
+.vctl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.vctl button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#fff}
+.vlist{display:grid;gap:6px;margin-top:12px}.vlist button{text-align:left}
+.vlist button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+@media (min-width:760px){.menu{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+@media (prefers-reduced-motion:reduce){#bgfx *{animation:none!important}#bgfx span{display:none}#tvgrid td{animation:none!important}}
 </style>
+<div id="splash" aria-hidden="true"><div class="sgrid"><i style="--d:0.00s"></i><i style="--d:0.09s"></i><i style="--d:0.18s"></i><i style="--d:0.27s"></i><i style="--d:0.36s"></i><i style="--d:0.45s"></i><i style="--d:0.09s"></i><i style="--d:0.18s"></i><i style="--d:0.27s"></i><i style="--d:0.36s"></i><i style="--d:0.45s"></i><i style="--d:0.54s"></i><i style="--d:0.18s"></i><i style="--d:0.27s"></i><i style="--d:0.36s"></i><i style="--d:0.45s"></i><i style="--d:0.54s"></i><i style="--d:0.63s"></i><i style="--d:0.27s"></i><i style="--d:0.36s"></i><i style="--d:0.45s"></i><i style="--d:0.54s"></i><i style="--d:0.63s"></i><i style="--d:0.72s"></i><i style="--d:0.36s"></i><i style="--d:0.45s"></i><i style="--d:0.54s"></i><i style="--d:0.63s"></i><i style="--d:0.72s"></i><i style="--d:0.81s"></i><i style="--d:0.45s"></i><i style="--d:0.54s"></i><i style="--d:0.63s"></i><i style="--d:0.72s"></i><i style="--d:0.81s"></i><i style="--d:0.90s"></i><i style="--d:0.54s"></i><i style="--d:0.63s"></i><i style="--d:0.72s"></i><i style="--d:0.81s"></i><i style="--d:0.90s"></i><i style="--d:0.99s"></i><i style="--d:0.63s"></i><i style="--d:0.72s"></i><i style="--d:0.81s"></i><i style="--d:0.90s"></i><i style="--d:0.99s"></i><i style="--d:1.08s"></i><i style="--d:0.72s"></i><i style="--d:0.81s"></i><i style="--d:0.90s"></i><i style="--d:0.99s"></i><i style="--d:1.08s"></i><i style="--d:1.17s"></i><i style="--d:0.81s"></i><i style="--d:0.90s"></i><i style="--d:0.99s"></i><i style="--d:1.08s"></i><i style="--d:1.17s"></i><i style="--d:1.26s"></i><i style="--d:0.90s"></i><i style="--d:0.99s"></i><i style="--d:1.08s"></i><i style="--d:1.17s"></i><i style="--d:1.26s"></i><i style="--d:1.35s"></i><i style="--d:0.99s"></i><i style="--d:1.08s"></i><i style="--d:1.17s"></i><i style="--d:1.26s"></i><i style="--d:1.35s"></i><i style="--d:1.44s"></i></div><div class="smid"><div class="sbars"><span style="--h:35%;--d:0.50s"></span><span style="--h:55%;--d:0.68s"></span><span style="--h:45%;--d:0.86s"></span><span style="--h:75%;--d:1.04s"></span><span style="--h:100%;--d:1.22s"></span></div><b>Excel Abhyas</b><span class="sby">by Saksham Mohan Saxena</span><em>=LEARN(Excel) + PRACTICE()</em><small>Tap to skip</small></div></div>
 <dialog id="about" aria-labelledby="wname">
-<div class="photo big"><img src="data:image/jpeg;base64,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" alt="Saksham Mohan Saxena"></div>
-<h2 id="wname">Saksham Mohan Saxena</h2>
+<div class="ring"><div class="photo big"><img src="data:image/jpeg;base64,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" alt="Saksham Mohan Saxena"></div></div>
+<h2 id="wname" aria-label="Saksham Mohan Saxena"><span style="white-space:nowrap;animation:none"><span aria-hidden="true" style="--d:0.20s">S</span><span aria-hidden="true" style="--d:0.24s">a</span><span aria-hidden="true" style="--d:0.28s">k</span><span aria-hidden="true" style="--d:0.32s">s</span><span aria-hidden="true" style="--d:0.36s">h</span><span aria-hidden="true" style="--d:0.40s">a</span><span aria-hidden="true" style="--d:0.44s">m</span></span> <span style="white-space:nowrap;animation:none"><span aria-hidden="true" style="--d:0.52s">M</span><span aria-hidden="true" style="--d:0.56s">o</span><span aria-hidden="true" style="--d:0.60s">h</span><span aria-hidden="true" style="--d:0.64s">a</span><span aria-hidden="true" style="--d:0.68s">n</span></span> <span style="white-space:nowrap;animation:none"><span aria-hidden="true" style="--d:0.76s">S</span><span aria-hidden="true" style="--d:0.80s">a</span><span aria-hidden="true" style="--d:0.84s">x</span><span aria-hidden="true" style="--d:0.88s">e</span><span aria-hidden="true" style="--d:0.92s">n</span><span aria-hidden="true" style="--d:0.96s">a</span></span></h2>
 <p class="role">Founder &amp; Owner, Excel Abhyas</p>
+<div class="chips"><b>📗 Excel Lessons</b><b>✍️ Practice</b><b>🧰 Tools and Theory</b></div>
 <p>Have feedback or a question? Connect on LinkedIn.</p>
 <a class="li" href="https://www.linkedin.com/in/saksham-mohan-saxena-221b461a4" target="_blank" rel="noopener">in&nbsp; Connect on LinkedIn ↗</a>
 <form method="dialog"><button class="enter">Close</button></form>
 </dialog>
 <div class="wrap">
 <header><button type="button" id="theme"></button><button type="button" id="aboutbtn">👤 Creator</button><h1>Excel Abhyas</h1><p>Learn Excel from Basic to Advanced, with practice at every step.</p>
-<div class="hero"><div class="demo" aria-label="Live formula demo"><div class="fxline"><b>fx</b><span id="dtype"></span><i></i></div><div class="out" id="dout"></div></div>
+<div class="hero"><div class="reel" id="reel"><div id="rbars" class="rbars" aria-hidden="true"></div>
+<div class="scene"><div class="cells" aria-hidden="true"><i style="--d:0.0s"></i><i style="--d:0.08s"></i><i style="--d:0.16s"></i><i style="--d:0.24s"></i><i style="--d:0.32s"></i><i style="--d:0.4s"></i><i style="--d:0.48s"></i><i style="--d:0.56s"></i><i style="--d:0.64s"></i><i style="--d:0.72s"></i><i style="--d:0.8s"></i><i style="--d:0.88s"></i><i style="--d:0.96s"></i><i style="--d:1.04s"></i><i style="--d:1.12s"></i><i style="--d:1.2s"></i><i style="--d:1.28s"></i><i style="--d:1.36s"></i><i style="--d:1.44s"></i><i style="--d:1.52s"></i></div><p class="big">Learn Excel<br><em>by doing</em></p></div>
+<div class="scene"><p class="cap">Type a formula, see the answer</p><div class="demo"><div class="fxline"><b>fx</b><span id="dtype"></span><i></i></div><div class="out" id="dout"></div></div></div>
+<div class="scene"><p class="cap">Turn data into insight</p><div class="chart" aria-hidden="true"><span style="--h:45%;--d:0.0s"></span><span style="--h:70%;--d:0.15s"></span><span style="--h:55%;--d:0.3s"></span><span style="--h:95%;--d:0.44999999999999996s"></span><span style="--h:80%;--d:0.6s"></span></div></div>
+<div class="scene"><p class="cap">One value, many formats</p><div class="morph" aria-hidden="true"><b>0.25</b><b>25%</b><b>1/4</b><b>6:00 AM</b></div></div>
+<div class="scene"><p class="cap">Summarise in seconds</p><div class="donut" aria-hidden="true"></div><p>Charts and PivotTables</p></div>
+<div class="scene"><p class="cap">Work faster with shortcuts</p><div class="keys"><b style="--d:0s">Ctrl</b><b style="--d:.25s">Shift</b><b style="--d:.5s">L</b></div><p>Filters on or off</p></div>
+<div class="scene"><p class="big">Excel · Computer · <em>AI</em></p><p>Lessons, case studies, mock interview and tests</p></div>
+<div class="rctl"><button type="button" id="rplay" aria-label="Pause or play intro">⏸</button><button type="button" id="rnext" aria-label="Next scene">⏭</button></div></div>
 <div><p class="rank"><span id="rank"></span></p><p id="xp"></p><button type="button" id="start">Start learning →</button></div></div>
 <div class="bar"><div id="fill"></div></div><div id="count"></div></header>
-<div class="menu" role="tablist" aria-label="Sections"><button type="button" role="tab" id="tab-learn">📗 Excel</button><button type="button" role="tab" id="tab-practice">✍️ Practice</button><button type="button" role="tab" id="tab-test">🎓 Test</button><button type="button" role="tab" id="tab-shortcuts">⌨️ Shortcuts</button><button type="button" role="tab" id="tab-computer">💻 Computer</button><button type="button" role="tab" id="tab-ai">🤖 AI</button><button type="button" role="tab" id="tab-resources">📂 Resources</button></div>
+<div class="menu" role="tablist" aria-label="Sections"><button type="button" role="tab" id="tab-learn">📗 Excel</button><button type="button" role="tab" id="tab-videos">🎬 Videos</button><button type="button" role="tab" id="tab-tools">🧰 Excel Tools</button><button type="button" role="tab" id="tab-game">🎮 Game</button><button type="button" role="tab" id="tab-advanced">🚀 Advanced</button><button type="button" role="tab" id="tab-practice">✍️ Practice</button><button type="button" role="tab" id="tab-test">🎓 Test</button><button type="button" role="tab" id="tab-shortcuts">⌨️ Shortcuts</button><button type="button" role="tab" id="tab-computer">💻 Computer</button><button type="button" role="tab" id="tab-ai">🤖 AI</button><button type="button" role="tab" id="tab-resources">📂 Resources</button></div>
 <div class="two">
 <section class="card"><h3>⚡ 60-second challenge</h3><p>Solve as many basic and intermediate formulas as you can. The data sheet appears when you start.</p><p id="best"></p>
 <button type="button" class="main" id="go">Start challenge</button>
 <div id="game" hidden><strong id="time"></strong><div class="scroll" id="csheet"></div><p id="cq"></p><form id="cform" class="row"><input class="fin" id="cf" aria-label="Challenge formula" placeholder="=" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="main">Go</button><button type="button" id="skip">Skip</button></form></div><p id="cmsg" role="status"></p></section>
 <section class="card"><h3>🧪 Formula playground and explainer</h3><p>Run any formula from the lessons and see how the result is built, step by step.</p><form id="play" class="row"><input class="fin" id="pf" aria-label="Playground formula" placeholder="=MAX(D2:D9)" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="main">Run</button></form><p>Result: <strong class="mono" id="pout"></strong></p><ol id="psteps"></ol><details><summary>Show the sales sheet</summary><div class="scroll" id="sheet2"></div></details></section>
 </div>
+<div class="search"><input class="fin" id="find" aria-label="Search lessons" placeholder="🔍 Search lessons: SUM, lookup, date..." autocomplete="off"><div id="found" class="row"></div></div>
 <div class="grid">
 <nav id="list" aria-label="Lessons"></nav>
 <main id="lesson">
@@ -190,6 +365,9 @@ body{isolation:isolate}
 <div id="compsec"><section class="card"><h3>💻 Computer Basics</h3><div id="comptheory"></div></section><section class="card gap"><h3>📝 Computer quiz</h3><div id="compquiz"></div></section></div>
 <div id="aisec"><section class="card"><h3>🤖 What is AI?</h3><div id="aitheory"></div></section><section class="card gap"><h3>📝 AI quiz</h3><div id="aiquiz"></div></section></div>
 <div class="floaters" aria-hidden="true"><span>=SUM()</span><span>fx</span><span>=IF()</span><span>%</span><span>VLOOKUP</span><span>Σ</span><span>A1:D9</span><span>=MAX()</span></div>
+<section class="card" id="mock"><h3>🎤 Mock interview</h3><p>10 Excel interview questions in 5 minutes.</p><button type="button" class="main" id="mstart">Start interview</button><div id="mrun" hidden><p><b id="mclock"></b> · <span id="mnum"></span></p><p><b id="mtext"></b></p><div class="row" id="mopts"></div></div><div id="mresult"></div></section>
+<section class="card gap" id="share"><h3>📣 Share and feedback</h3><div class="row"><a class="btn" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a><a class="btn" id="lishare" target="_blank" rel="noopener">Share on LinkedIn</a><button type="button" id="copylink">Copy link</button></div>
+<p>What should improve? Write it, copy it and send it on LinkedIn.</p><textarea id="fbtext" aria-label="Your feedback" placeholder="Your feedback"></textarea><div class="row"><button type="button" class="main" id="fbcopy">Copy feedback</button><a class="btn" href="https://www.linkedin.com/in/saksham-mohan-saxena-221b461a4" target="_blank" rel="noopener">Open LinkedIn ↗</a></div><p id="shmsg" role="status"></p><textarea id="shraw" aria-label="Text to copy" hidden readonly></textarea></section>
 <footer><a class="li" href="https://www.linkedin.com/in/saksham-mohan-saxena-221b461a4" target="_blank" rel="noopener">Connect on LinkedIn ↗</a><br>© 2026 Saksham Mohan Saxena. The formula checker is this website's own small engine, not real Excel, and runs the common functions taught here. Menu names may differ slightly between Excel versions. Progress is saved only in your browser.</footer>
 </div>
 <script>
@@ -331,14 +509,14 @@ function makeEngine(grid){
 }
 const DATA=[
  ['Name','City','Product','Units','Rate','Target','Code'],
- ['amit','Bareilly','Cone',120,30,3000,'BR-101'],
- ['neha','Lucknow','Cup',200,20,4500,'LK-102'],
- ['ravi','Bareilly','Brick',45,150,6000,'BR-103'],
- ['pooja','Kanpur','Cone',90,30,3000,'KN-104'],
- ['imran','Lucknow','Brick',60,150,8000,'LK-105'],
- ['sunita','Kanpur','Cup',310,20,5000,'KN-106'],
- ['deepak','Bareilly','Cup',150,20,3500,'BR-107'],
- ['kiran','Lucknow','Cone',175,30,5000,'LK-108']
+ ['amit','Delhi','Cone',120,30,3000,'DL-101'],
+ ['neha','Mumbai','Cup',200,20,4500,'MB-102'],
+ ['ravi','Delhi','Brick',45,150,6000,'DL-103'],
+ ['pooja','Pune','Cone',90,30,3000,'PN-104'],
+ ['imran','Mumbai','Brick',60,150,8000,'MB-105'],
+ ['sunita','Pune','Cup',310,20,5000,'PN-106'],
+ ['deepak','Delhi','Cup',150,20,3500,'DL-107'],
+ ['kiran','Mumbai','Cone',175,30,5000,'MB-108']
 ];
 DATA[0].push('Commission %');DATA[1].push(0.02);
 // f=formula practice, x=real Excel practice
@@ -350,20 +528,20 @@ const L=[
 {l:'Basic',id:'count',t:'COUNT and COUNTA',why:'COUNT counts only numbers. COUNTA counts every filled cell, including text.',syn:'=COUNTA(range)',q:'How many executive names are in column A?',a:'=COUNTA(A2:A9)',need:'COUNTA',hint:'Names are text, so COUNT would return 0.'},
 {l:'Basic',id:'abs',t:'Absolute reference ($)',why:'Add $ to a cell that must stay fixed when you copy a formula down: $H$2. In Excel, press F4 to add it.',syn:'=D2*E2*$H$2',q:'Calculate the commission for row 3 (neha). Commission % is in H2, so keep it fixed.',a:'=D3*E3*$H$2',need:'$H$2',hint:'Multiply the sales (D3*E3) by $H$2.'},
 {l:'Intermediate',id:'if',t:'IF',why:'Returns one answer when a condition is true and another when it is false. Always put text in "quotes".',syn:'=IF(condition, value_if_true, value_if_false)',q:'Row 2: return "Achieved" if sales (D2*E2) are greater than or equal to Target, otherwise "Pending".',a:'=IF(D2*E2>=F2,"Achieved","Pending")',need:'IF',hint:'The condition is D2*E2>=F2'},
-{l:'Intermediate',id:'and',t:'AND and OR',why:'AND needs every condition to be true. OR needs at least one.',syn:'=IF(AND(test1, test2), "Yes", "No")',q:'Row 7: return "Bonus" if City is "Kanpur" and Units are above 300, otherwise "No".',a:'=IF(AND(B7="Kanpur",D7>300),"Bonus","No")',need:'AND',hint:'Put AND(B7="Kanpur", D7>300) inside IF.'},
-{l:'Intermediate',id:'countif',t:'COUNTIF',why:'Counts only the cells that meet a condition.',syn:'=COUNTIF(range, criteria)',q:'How many executives are in Bareilly?',a:'=COUNTIF(B2:B9,"Bareilly")',need:'COUNTIF',hint:'City is in column B.'},
-{l:'Intermediate',id:'sumif',t:'SUMIF',why:'Totals values based on a condition. Used daily in MIS reports.',syn:'=SUMIF(criteria_range, criteria, sum_range)',q:'What is the total Units for Lucknow?',a:'=SUMIF(B2:B9,"Lucknow",D2:D9)',need:'SUMIF',hint:'First the City range, then "Lucknow", then the Units range.'},
-{l:'Intermediate',id:'sumifs',t:'SUMIFS',why:'Totals with more than one condition. Note that sum_range comes first.',syn:'=SUMIFS(sum_range, range1, crit1, range2, crit2)',q:'How many "Cup" Units were sold in Bareilly?',a:'=SUMIFS(D2:D9,B2:B9,"Bareilly",C2:C9,"Cup")',need:'SUMIFS',hint:'D2:D9 first, then the City and Product conditions.'},
+{l:'Intermediate',id:'and',t:'AND and OR',why:'AND needs every condition to be true. OR needs at least one.',syn:'=IF(AND(test1, test2), "Yes", "No")',q:'Row 7: return "Bonus" if City is "Pune" and Units are above 300, otherwise "No".',a:'=IF(AND(B7="Pune",D7>300),"Bonus","No")',need:'AND',hint:'Put AND(B7="Pune", D7>300) inside IF.'},
+{l:'Intermediate',id:'countif',t:'COUNTIF',why:'Counts only the cells that meet a condition.',syn:'=COUNTIF(range, criteria)',q:'How many executives are in Delhi?',a:'=COUNTIF(B2:B9,"Delhi")',need:'COUNTIF',hint:'City is in column B.'},
+{l:'Intermediate',id:'sumif',t:'SUMIF',why:'Totals values based on a condition. Used daily in MIS reports.',syn:'=SUMIF(criteria_range, criteria, sum_range)',q:'What is the total Units for Mumbai?',a:'=SUMIF(B2:B9,"Mumbai",D2:D9)',need:'SUMIF',hint:'First the City range, then "Mumbai", then the Units range.'},
+{l:'Intermediate',id:'sumifs',t:'SUMIFS',why:'Totals with more than one condition. Note that sum_range comes first.',syn:'=SUMIFS(sum_range, range1, crit1, range2, crit2)',q:'How many "Cup" Units were sold in Delhi?',a:'=SUMIFS(D2:D9,B2:B9,"Delhi",C2:C9,"Cup")',need:'SUMIFS',hint:'D2:D9 first, then the City and Product conditions.'},
 {l:'Intermediate',id:'text',t:'Text functions',why:'LEFT, RIGHT and MID extract part of a text. PROPER, UPPER and TRIM clean up data.',syn:'=LEFT(text, count)   =PROPER(text)',q:'Get the first 2 letters of the Code in G2.',a:'=LEFT(G2,2)',need:'LEFT',hint:'LEFT(cell, 2)'},
-{l:'Intermediate',id:'join',t:'Joining text (&)',why:'Use & to join cells into one line. Put spaces and separators inside quotes.',syn:'=A2&" - "&B2',q:'Create "Amit - Bareilly" from row 2, with a capital first letter in the name.',a:'=PROPER(A2)&" - "&B2',need:'&',hint:'PROPER(A2) & " - " & B2'},
+{l:'Intermediate',id:'join',t:'Joining text (&)',why:'Use & to join cells into one line. Put spaces and separators inside quotes.',syn:'=A2&" - "&B2',q:'Create "Amit - Delhi" from row 2, with a capital first letter in the name.',a:'=PROPER(A2)&" - "&B2',need:'&',hint:'PROPER(A2) & " - " & B2'},
 {l:'Intermediate',id:'iferror',t:'IFERROR',why:'Show a clean message instead of #N/A or #DIV/0!.',syn:'=IFERROR(formula, value_if_error)',q:'Look up the City of "rahul" with VLOOKUP. Show "Not Found" if there is no match.',a:'=IFERROR(VLOOKUP("rahul",A2:B9,2,FALSE),"Not Found")',need:'IFERROR',hint:'IFERROR(VLOOKUP("rahul",A2:B9,2,FALSE), ...)'},
 {l:'Advanced',id:'vlookup',t:'VLOOKUP',why:'Searches the first column and returns a value from another column in the same row. FALSE at the end means exact match.',syn:'=VLOOKUP(lookup, table, column_number, FALSE)',q:'Find the Units for "sunita".',a:'=VLOOKUP("sunita",A2:D9,4,FALSE)',need:'VLOOKUP',hint:'Units is the 4th column of the A:D table.'},
-{l:'Advanced',id:'index',t:'INDEX + MATCH',why:'MATCH gives the position and INDEX returns the value at that position. Unlike VLOOKUP, it can also look to the left.',syn:'=INDEX(result_range, MATCH(lookup, search_range, 0))',q:'Find the name of the executive with Code "LK-105".',a:'=INDEX(A2:A9,MATCH("LK-105",G2:G9,0))',need:'MATCH',hint:'Search column G and return from column A.'},
-{l:'Advanced',id:'xlookup',t:'XLOOKUP',why:'A newer, simpler lookup. Available in Excel 2021 and Microsoft 365, not in older versions.',syn:'=XLOOKUP(lookup, search_range, result_range, "if not found")',q:'Find the City for Code "KN-104".',a:'=XLOOKUP("KN-104",G2:G9,B2:B9)',need:'XLOOKUP',hint:'Search G2:G9 and return from B2:B9.'},
+{l:'Advanced',id:'index',t:'INDEX + MATCH',why:'MATCH gives the position and INDEX returns the value at that position. Unlike VLOOKUP, it can also look to the left.',syn:'=INDEX(result_range, MATCH(lookup, search_range, 0))',q:'Find the name of the executive with Code "MB-105".',a:'=INDEX(A2:A9,MATCH("MB-105",G2:G9,0))',need:'MATCH',hint:'Search column G and return from column A.'},
+{l:'Advanced',id:'xlookup',t:'XLOOKUP',why:'A newer, simpler lookup. Available in Excel 2021 and Microsoft 365, not in older versions.',syn:'=XLOOKUP(lookup, search_range, result_range, "if not found")',q:'Find the City for Code "PN-104".',a:'=XLOOKUP("PN-104",G2:G9,B2:B9)',need:'XLOOKUP',hint:'Search G2:G9 and return from B2:B9.'},
 {l:'Advanced',id:'sumproduct',t:'SUMPRODUCT',why:'Multiplies two columns row by row and totals the result, without a helper column.',syn:'=SUMPRODUCT(range1, range2)',q:'Calculate the total sales (Units × Rate) of the whole team.',a:'=SUMPRODUCT(D2:D9,E2:E9)',need:'SUMPRODUCT',hint:'Give it the Units and Rate ranges.'},
 {l:'Advanced',id:'nested',t:'Nested IF',why:'An IF inside an IF gives more than two results. Check the highest condition first.',syn:'=IF(c1, "A", IF(c2, "B", "C"))',q:'For Units in D7: 300 or more is "A", 150 or more is "B", otherwise "C".',a:'=IF(D7>=300,"A",IF(D7>=150,"B","C"))',need:'IF',hint:'First D7>=300, then D7>=150 inside it.'},
-{l:'Practice in Excel',id:'filter',t:'Table, Sort and Filter',why:'A Table picks up new rows automatically and comes with filters.',steps:['Copy the practice data and paste it into A1 in Excel.','Click inside the data and press Ctrl+T.','Use the City filter to show only Lucknow.','Sort Units from Largest to Smallest.','Turn on Total Row in Table Design.']},
-{l:'Practice in Excel',id:'format',t:'Conditional Formatting and Validation',why:'Highlight important numbers and block wrong entries.',steps:['Select Units: Home > Conditional Formatting > Highlight Cells > Greater Than > 150.','Select the City column: Data > Data Validation > List.','In Source, type: Bareilly,Lucknow,Kanpur','Type "Delhi" in City and check that Excel blocks it.']},
+{l:'Practice in Excel',id:'filter',t:'Table, Sort and Filter',why:'A Table picks up new rows automatically and comes with filters.',steps:['Copy the practice data and paste it into A1 in Excel.','Click inside the data and press Ctrl+T.','Use the City filter to show only Mumbai.','Sort Units from Largest to Smallest.','Turn on Total Row in Table Design.']},
+{l:'Practice in Excel',id:'format',t:'Conditional Formatting and Validation',why:'Highlight important numbers and block wrong entries.',steps:['Select Units: Home > Conditional Formatting > Highlight Cells > Greater Than > 150.','Select the City column: Data > Data Validation > List.','In Source, type: Delhi,Mumbai,Pune','Type "Chennai" in City and check that Excel blocks it.']},
 {l:'Practice in Excel',id:'pivot',t:'Pivot Table',why:'Summarise thousands of rows in a few clicks, without formulas.',steps:['Add a Sales column to the data: Units × Rate.','Insert > PivotTable > New Worksheet.','Put City in Rows and Sales in Values.','Put Product in Columns.','Add a Name slicer from PivotTable Analyze > Insert Slicer.']},
 {l:'Practice in Excel',id:'charts',t:'Charts',why:'Use a column chart to compare and a line chart to show change over time.',steps:['Click the City-wise sales Pivot.','Insert > Clustered Column Chart.','Give it a clear title such as "City-wise Sales".','Turn on Data Labels and remove extra gridlines.']},
 {l:'Practice in Excel',id:'pq',t:'Power Query',why:'Set up your monthly data cleaning once, then just Refresh.',steps:['Click inside the Table and choose Data > From Table/Range.','Name column: Transform > Format > Capitalize Each Word.','Code column: Split Column > By Delimiter (-).','Choose Home > Close & Load.','Add a new row to the source and press Data > Refresh All.']},
@@ -379,16 +557,16 @@ max:[['What is the highest Target?','=MAX(F2:F9)','MAX','Use MAX on column F.'],
 count:[['How many cells in column D (rows 2 to 9) contain numbers?','=COUNT(D2:D9)','COUNT','COUNT is made for numbers.'],['How many filled cells are in row 1 from A1 to I1?','=COUNTA(A1:I1)','COUNTA','Headings are text.']],
 abs:[['Calculate the commission for row 7. Keep H2 fixed.','=D7*E7*$H$2','$H$2','Sales of row 7 × $H$2.'],['Calculate the total commission on all sales. Keep H2 fixed.','=SUMPRODUCT(D2:D9,E2:E9)*$H$2','$H$2','Total sales × $H$2. SUMPRODUCT gives total sales.']],
 if:[['Row 7: return "High" if Units are above 200, otherwise "Low".','=IF(D7>200,"High","Low")','IF','Test D7>200.'],['Row 4: return the shortfall (Target minus sales) if sales are below Target, otherwise 0.','=IF(D4*E4<F4,F4-D4*E4,0)','IF','Test D4*E4<F4.']],
-and:[['Row 2: return "Yes" if City is "Kanpur" OR Product is "Cone", otherwise "No".','=IF(OR(B2="Kanpur",C2="Cone"),"Yes","No")','OR','Use OR inside IF.'],['Row 3: return "Check" if Units are above 100 AND Rate is below 50, otherwise "OK".','=IF(AND(D3>100,E3<50),"Check","OK")','AND','Use AND inside IF.']],
+and:[['Row 2: return "Yes" if City is "Pune" OR Product is "Cone", otherwise "No".','=IF(OR(B2="Pune",C2="Cone"),"Yes","No")','OR','Use OR inside IF.'],['Row 3: return "Check" if Units are above 100 AND Rate is below 50, otherwise "OK".','=IF(AND(D3>100,E3<50),"Check","OK")','AND','Use AND inside IF.']],
 countif:[['How many rows have the Product "Cup"?','=COUNTIF(C2:C9,"Cup")','COUNTIF','Product is column C.'],['How many executives sold more than 100 Units?','=COUNTIF(D2:D9,">100")','COUNTIF','Write the condition as ">100".']],
-sumif:[['What is the total Units for "Cone"?','=SUMIF(C2:C9,"Cone",D2:D9)','SUMIF','Condition range is column C.'],['What is the total Target for Kanpur?','=SUMIF(B2:B9,"Kanpur",F2:F9)','SUMIF','Sum column F.']],
-sumifs:[['How many "Cone" Units were sold in Lucknow?','=SUMIFS(D2:D9,B2:B9,"Lucknow",C2:C9,"Cone")','SUMIFS','Two conditions: City and Product.'],['Total Units in Bareilly where Units are above 100.','=SUMIFS(D2:D9,B2:B9,"Bareilly",D2:D9,">100")','SUMIFS','D2:D9 is both the sum range and a condition range.']],
+sumif:[['What is the total Units for "Cone"?','=SUMIF(C2:C9,"Cone",D2:D9)','SUMIF','Condition range is column C.'],['What is the total Target for Pune?','=SUMIF(B2:B9,"Pune",F2:F9)','SUMIF','Sum column F.']],
+sumifs:[['How many "Cone" Units were sold in Mumbai?','=SUMIFS(D2:D9,B2:B9,"Mumbai",C2:C9,"Cone")','SUMIFS','Two conditions: City and Product.'],['Total Units in Delhi where Units are above 100.','=SUMIFS(D2:D9,B2:B9,"Delhi",D2:D9,">100")','SUMIFS','D2:D9 is both the sum range and a condition range.']],
 text:[['Get the last 3 characters of the Code in G3.','=RIGHT(G3,3)','RIGHT','RIGHT(cell, count)'],['Show the name in A4 in capital letters.','=UPPER(A4)','UPPER','UPPER(cell)']],
-join:[['Create "BR-101 / Cone" from row 2.','=G2&" / "&C2','&','Join G2, " / " and C2.'],['Create "Neha (Lucknow)" from row 3.','=PROPER(A3)&" ("&B3&")"','&','Brackets go inside quotes.']],
+join:[['Create "DL-101 / Cone" from row 2.','=G2&" / "&C2','&','Join G2, " / " and C2.'],['Create "Neha (Mumbai)" from row 3.','=PROPER(A3)&" ("&B3&")"','&','Brackets go inside quotes.']],
 iferror:[['Divide F2 by I2 (an empty cell). Show "No data" instead of the error.','=IFERROR(F2/I2,"No data")','IFERROR','IFERROR(F2/I2, ...)'],['Find the position of "Agra" in B2:B9 with MATCH. Show 0 if it is not there.','=IFERROR(MATCH("Agra",B2:B9,0),0)','IFERROR','Wrap MATCH inside IFERROR.']],
 vlookup:[['Find the City of "imran".','=VLOOKUP("imran",A2:B9,2,FALSE)','VLOOKUP','City is the 2nd column.'],['Find the Target of "kiran".','=VLOOKUP("kiran",A2:F9,6,FALSE)','VLOOKUP','Target is the 6th column.']],
 index:[['Find the position of "ravi" in the name list.','=MATCH("ravi",A2:A9,0)','MATCH','MATCH alone gives the position.'],['Find the name of the executive who sold the most Units.','=INDEX(A2:A9,MATCH(MAX(D2:D9),D2:D9,0))','INDEX','MATCH the MAX of column D.']],
-xlookup:[['Find the name for Code "BR-107".','=XLOOKUP("BR-107",G2:G9,A2:A9)','XLOOKUP','Return from column A.'],['Find the Units for Code "XX-000". Show "Missing" if not found.','=XLOOKUP("XX-000",G2:G9,D2:D9,"Missing")','XLOOKUP','The 4th input is the not-found message.']],
+xlookup:[['Find the name for Code "DL-107".','=XLOOKUP("DL-107",G2:G9,A2:A9)','XLOOKUP','Return from column A.'],['Find the Units for Code "XX-000". Show "Missing" if not found.','=XLOOKUP("XX-000",G2:G9,D2:D9,"Missing")','XLOOKUP','The 4th input is the not-found message.']],
 sumproduct:[['Calculate the total sales of rows 2 to 4.','=SUMPRODUCT(D2:D4,E2:E4)','SUMPRODUCT','Use shorter ranges.'],['What is the average selling rate per Unit? (total sales ÷ total Units)','=SUMPRODUCT(D2:D9,E2:E9)/SUM(D2:D9)','SUMPRODUCT','Divide by SUM of Units.']],
 nested:[['Row 4: Rate 100 or more is "Premium", 25 or more is "Standard", otherwise "Economy".','=IF(E4>=100,"Premium",IF(E4>=25,"Standard","Economy"))','IF','Check E4>=100 first.'],['Row 3: sales at or above Target is "Achieved", at least 80% of Target is "Near", otherwise "Low".','=IF(D3*E3>=F3,"Achieved",IF(D3*E3>=F3*80%,"Near","Low"))','IF','Second test: D3*E3>=F3*80%.']]
 };
@@ -396,8 +574,8 @@ L.forEach(x=>{if(!x.a)return;x.qs=[{q:x.q,a:x.a,need:x.need,hint:x.hint},...X[x.
 // extra advanced lessons: inserted before the real-Excel section
 const ADV=[
 ['countifs','COUNTIFS and AVERAGEIFS','Count or average rows that meet several conditions at once.','=COUNTIFS(range1, crit1, range2, crit2)',[
- ['How many Bareilly executives sold more than 100 Units?','=COUNTIFS(B2:B9,"Bareilly",D2:D9,">100")','COUNTIFS','Condition pairs: City, then Units.'],
- ['What is the average Units sold in Lucknow?','=AVERAGEIFS(D2:D9,B2:B9,"Lucknow")','AVERAGEIFS','The average range comes first.'],
+ ['How many Delhi executives sold more than 100 Units?','=COUNTIFS(B2:B9,"Delhi",D2:D9,">100")','COUNTIFS','Condition pairs: City, then Units.'],
+ ['What is the average Units sold in Mumbai?','=AVERAGEIFS(D2:D9,B2:B9,"Mumbai")','AVERAGEIFS','The average range comes first.'],
  ['How many "Cup" rows have a Target above 4000?','=COUNTIFS(C2:C9,"Cup",F2:F9,">4000")','COUNTIFS','Product and Target conditions.']]],
 ['ifs','IFS','Write many conditions without nesting IF inside IF. Available in Excel 2019 and Microsoft 365.','=IFS(test1, result1, test2, result2, TRUE, default)',[
  ['D3 Units: 200 or more is "Gold", 100 or more is "Silver", otherwise "Bronze".','=IFS(D3>=200,"Gold",D3>=100,"Silver",TRUE,"Bronze")','IFS','Use TRUE as the last test.'],
@@ -436,6 +614,23 @@ const MORE=[
  ['Get the year of the O-4 delivery date.','=YEAR(C5)','YEAR','YEAR(cell)']]]
 ].map(([id,t,why,syn,qs])=>({l:'More practice',id,t,why,syn,sheet:id==='dates'?'dates':id,a:qs[0][1],qs:qs.map(([q,a,need,hint])=>({q,a,need,hint}))}));
 L.splice(L.findIndex(x=>!x.a),0,...MORE);
+// text and date lessons
+SHEETS.messy={g:[['Raw name','City','Phone model'],['  ravi   kumar ','PUNE','AB-4500'],['MEENA  shah','delhi','XY-7200'],['arjun das  ','Mumbai','CD-9900']]};
+const NEW=[
+['lenmid','LEN and MID','LEN counts characters. MID picks characters from the middle of a text.','=LEN(text)   =MID(text, start, count)',undefined,[
+ ['How many characters are in the Code in G2?','=LEN(G2)','LEN','LEN needs one cell.'],
+ ['Get the 3 digits from the Code in G2 (start at position 4).','=MID(G2,4,3)','MID','Start 4, count 3.'],
+ ['How many characters are in the name in A7?','=LEN(A7)','LEN','Point to A7.']]],
+['clean','Clean messy text','TRIM removes extra spaces. LOWER and PROPER fix capital letters. Very useful before lookups.','=PROPER(TRIM(text))','messy',[
+ ['Remove the extra spaces from A2.','=TRIM(A2)','TRIM','TRIM(cell)'],
+ ['Show the city in B2 in small letters.','=LOWER(B2)','LOWER','LOWER(cell)'],
+ ['Clean A3 so it reads "Meena Shah".','=PROPER(TRIM(A3))','TRIM','Put TRIM inside PROPER.']]],
+['daydate','DAY and DATE','DAY gets the day number from a date. DATE builds a date from year, month and day.','=DAY(date)   =DATE(year, month, day)','dates',[
+ ['Get the day number of the O-1 order date.','=DAY(B2)','DAY','DAY(cell)'],
+ ['How many days from 1 January 2026 to the O-1 order date?','=B2-DATE(2026,1,1)','DATE','Subtract DATE(2026,1,1) from B2.'],
+ ['How many days from the O-4 order date to 31 December 2026?','=DATE(2026,12,31)-B5','DATE','DATE minus B5.']]]
+].map(([id,t,why,syn,sheet,qs])=>({l:'Text and Dates',id,t,why,syn,sheet,a:qs[0][1],qs:qs.map(([q,a,need,hint])=>({q,a,need,hint}))}));
+L.splice(L.findIndex(x=>!x.a),0,...NEW);
 const $=id=>document.getElementById(id);
 const run=makeEngine(DATA);
 const KEY='excel-abhyas';
@@ -530,7 +725,7 @@ function stats(){
   $('rank').textContent=RANKS[r][1];$('xp').textContent=xp+' XP'+(RANKS[r+1]?' · '+(RANKS[r+1][0]-xp)+' to '+RANKS[r+1][1]:'');
 }
 // hero demo: real formulas, computed by the same engine
-const DEMO=['=SUM(D2:D9)','=VLOOKUP("sunita",A2:D9,4,FALSE)','=SUMIF(B2:B9,"Lucknow",D2:D9)','=PROPER(A2)&" - "&B2'];
+const DEMO=['=SUM(D2:D9)','=VLOOKUP("sunita",A2:D9,4,FALSE)','=SUMIF(B2:B9,"Mumbai",D2:D9)','=PROPER(A2)&" - "&B2'];
 let di=0,ci=0;
 function demo(){
   const f=DEMO[di];$('dtype').textContent=f.slice(0,++ci);
@@ -644,12 +839,12 @@ function why(f,p,sheet){
 const FIX=[
 ['=SUM(D2:D8)','=SUM(D2:D9)','Total Units of the whole team.','SUM'],
 ['=AVERAGE(D2:D9','=AVERAGE(D2:D9)','Average Units.','AVERAGE'],
-['=COUNTIF(B2:B9,Bareilly)','=COUNTIF(B2:B9,"Bareilly")','Count executives in Bareilly.','COUNTIF'],
-['=SUMIF(D2:D9,"Lucknow",B2:B9)','=SUMIF(B2:B9,"Lucknow",D2:D9)','Total Units of Lucknow.','SUMIF'],
+['=COUNTIF(B2:B9,Delhi)','=COUNTIF(B2:B9,"Delhi")','Count executives in Delhi.','COUNTIF'],
+['=SUMIF(D2:D9,"Mumbai",B2:B9)','=SUMIF(B2:B9,"Mumbai",D2:D9)','Total Units of Mumbai.','SUMIF'],
 ['=VLOOKUP("sunita",A2:D9,3,FALSE)','=VLOOKUP("sunita",A2:D9,4,FALSE)','Units of sunita.','VLOOKUP'],
 ['=IF(D2*E2>=F2,"Pending","Achieved")','=IF(D2*E2>=F2,"Achieved","Pending")','"Achieved" when row 2 sales reach the Target.','IF'],
 ['=D3*E3*H3','=D3*E3*$H$2','Commission of row 3 with a fixed rate cell.','$H$2'],
-['=SUMIFS(B2:B9,"Bareilly",D2:D9)','=SUMIFS(D2:D9,B2:B9,"Bareilly")','Total Units of Bareilly using SUMIFS.','SUMIFS']
+['=SUMIFS(B2:B9,"Delhi",D2:D9)','=SUMIFS(D2:D9,B2:B9,"Delhi")','Total Units of Delhi using SUMIFS.','SUMIFS']
 ].map(([bad,a,q,need])=>({bad,a,q,need}));
 // office missions: [question, answer, required]
 const MISSIONS=[
@@ -658,12 +853,12 @@ const MISSIONS=[
 ['Total Target of the team.','=SUM(F2:F9)','SUM'],
 ['Achievement: total sales divided by total Target.','=SUMPRODUCT(D2:D9,E2:E9)/SUM(F2:F9)','SUM'],
 ['Name of the executive with the most Units.','=INDEX(A2:A9,MATCH(MAX(D2:D9),D2:D9,0))','INDEX'],
-['Total Units sold in Lucknow.','=SUMIF(B2:B9,"Lucknow",D2:D9)','SUMIF']]},
-{name:'Bareilly city review',story:'The area head is asking about Bareilly only.',steps:[
-['How many executives work in Bareilly?','=COUNTIF(B2:B9,"Bareilly")','COUNTIF'],
-['Total Units sold in Bareilly.','=SUMIF(B2:B9,"Bareilly",D2:D9)','SUMIF'],
-['Average Units in Bareilly.','=AVERAGEIF(B2:B9,"Bareilly",D2:D9)','AVERAGEIF'],
-['Total Target of Bareilly.','=SUMIF(B2:B9,"Bareilly",F2:F9)','SUMIF']]}
+['Total Units sold in Mumbai.','=SUMIF(B2:B9,"Mumbai",D2:D9)','SUMIF']]},
+{name:'Delhi city review',story:'The area head is asking about Delhi only.',steps:[
+['How many executives work in Delhi?','=COUNTIF(B2:B9,"Delhi")','COUNTIF'],
+['Total Units sold in Delhi.','=SUMIF(B2:B9,"Delhi",D2:D9)','SUMIF'],
+['Average Units in Delhi.','=AVERAGEIF(B2:B9,"Delhi",D2:D9)','AVERAGEIF'],
+['Total Target of Delhi.','=SUMIF(B2:B9,"Delhi",F2:F9)','SUMIF']]}
 ];
 let fi=0,mi=0,ms=0;
 function fixQ(){const p=FIX[fi];$('xn').textContent='Puzzle '+(fi+1)+' of '+FIX.length;$('xq').textContent='Task: '+p.q;$('xf').value=p.bad;$('xmsg').textContent=''}
@@ -691,7 +886,7 @@ function report(){
 $('sheet2').append(sheetTable());
 fixQ();missionQ();report();
 // top menu: group the existing sections into four tabs
-const TABS=['learn','practice','test','shortcuts','computer','ai','resources'];
+const TABS=['learn','videos','tools','game','advanced','practice','test','shortcuts','computer','ai','resources'];
 (()=>{
   const wrap=document.querySelector('.wrap'),foot=wrap.querySelector(':scope>footer');
   const P={};TABS.forEach(id=>{P[id]=el('div',{id:'panel-'+id});wrap.insertBefore(P[id],foot)});
@@ -702,7 +897,10 @@ const TABS=['learn','practice','test','shortcuts','computer','ai','resources'];
   daily.classList.add('one');
   P.practice.append(up('go'),daily,$('cases'),up('xq'));
   P.resources.append(refs);
-  P.shortcuts.append($('scsec'));P.computer.append($('compsec'));P.ai.append($('aisec'));
+  P.shortcuts.append($('scsec'));
+  P.test.prepend($('mock'));$('mock').classList.add('one');testCard.classList.add('gap');
+  P.learn.prepend(wrap.querySelector('.search'));
+  P.resources.append($('share'));$('share').classList.add('gap');P.computer.append($('compsec'));P.ai.append($('aisec'));
 })();
 function openTab(id){
   if(!TABS.includes(id))id='learn';
@@ -817,7 +1015,7 @@ $('knext').onclick=()=>{cs++;caseQ()};
 caseLoad();go(cur);
 $('aboutbtn').onclick=()=>{const d=$('about');d.showModal?d.showModal():d.setAttribute('open','')};
 // ---- auto-playing "short video" for each formula lesson ----
-var DEMOS={cells:'=D4*E4',sum:'=SUM(E2:E9)',avg:'=AVERAGE(D2:D5)',max:'=MAX(E2:E9)',count:'=COUNT(E2:E9)',abs:'=D4*E4*$H$2',if:'=IF(D3>150,"Good","Low")',and:'=IF(AND(D5>50,E5>20),"Yes","No")',countif:'=COUNTIF(B2:B9,"Lucknow")',sumif:'=SUMIF(B2:B9,"Kanpur",D2:D9)',sumifs:'=SUMIFS(D2:D9,B2:B9,"Lucknow",C2:C9,"Cup")',text:'=LEFT(A3,3)',join:'=A4&" "&C4',iferror:'=IFERROR(D2/I2,"Check")',vlookup:'=VLOOKUP("pooja",A2:C9,3,FALSE)',index:'=INDEX(C2:C9,MATCH("ravi",A2:A9,0))',xlookup:'=XLOOKUP("imran",A2:A9,E2:E9)',sumproduct:'=SUMPRODUCT(D5:D9,E5:E9)',nested:'=IF(D2>200,"A",IF(D2>100,"B","C"))',countifs:'=COUNTIFS(B2:B9,"Kanpur",D2:D9,">100")',ifs:'=IFS(D9>150,"High",TRUE,"Normal")',textjoin:'=TEXTJOIN(" + ",TRUE,C2:C4)',attendance:'=COUNTIF(B4:F4,"P")',salary:'=SUM(D2:D6)',stock:'=B3+C3-D3',dates:'=DAYS(C3,B3)'};
+var DEMOS={cells:'=D4*E4',sum:'=SUM(E2:E9)',avg:'=AVERAGE(D2:D5)',max:'=MAX(E2:E9)',count:'=COUNT(E2:E9)',abs:'=D4*E4*$H$2',if:'=IF(D3>150,"Good","Low")',and:'=IF(AND(D5>50,E5>20),"Yes","No")',countif:'=COUNTIF(B2:B9,"Mumbai")',sumif:'=SUMIF(B2:B9,"Pune",D2:D9)',sumifs:'=SUMIFS(D2:D9,B2:B9,"Mumbai",C2:C9,"Cup")',text:'=LEFT(A3,3)',join:'=A4&" "&C4',iferror:'=IFERROR(D2/I2,"Check")',vlookup:'=VLOOKUP("pooja",A2:C9,3,FALSE)',index:'=INDEX(C2:C9,MATCH("ravi",A2:A9,0))',xlookup:'=XLOOKUP("imran",A2:A9,E2:E9)',sumproduct:'=SUMPRODUCT(D5:D9,E5:E9)',nested:'=IF(D2>200,"A",IF(D2>100,"B","C"))',countifs:'=COUNTIFS(B2:B9,"Pune",D2:D9,">100")',ifs:'=IFS(D9>150,"High",TRUE,"Normal")',textjoin:'=TEXTJOIN(" + ",TRUE,C2:C4)',attendance:'=COUNTIF(B4:F4,"P")',salary:'=SUM(D2:D6)',stock:'=B3+C3-D3',dates:'=DAYS(C3,B3)'};
 let vt=null,vi=0,vpaused=false,vstate=null;
 function playDemo(){
   clearTimeout(vt);const x=L[cur],f=x.a&&DEMOS[x.id];$('video').hidden=!f;if(!f)return;
@@ -882,7 +1080,7 @@ draw();setMode('sheet');
 })();
 // ---- computer and AI theory, each with a short quiz ----
 const COMPUTER=[['What is a computer?','An electronic machine that takes input, processes it, stores it and gives output.'],['Input and output devices','Input devices send data in: keyboard, mouse, scanner, microphone. Output devices show results: monitor, printer, speaker.'],['CPU','The Central Processing Unit carries out instructions. It is often called the brain of the computer.'],['RAM and storage','RAM is temporary working memory and is cleared when the power goes off. SSD and hard disk keep files even when the computer is off.'],['Hardware and software','Hardware is what you can touch. Software is the set of programs that run on it.'],['Operating system','The main software that manages the computer. Examples: Windows, Linux, macOS, Android.'],['Files and folders','A file holds information. A folder groups files so you can find them easily.'],['Memory units','1 byte = 8 bits. Then come KB, MB, GB and TB, each about a thousand times bigger than the one before.'],['Internet and browser','The internet connects computers worldwide. A browser such as Chrome, Edge or Firefox opens websites.'],['Staying safe online','Use strong, different passwords. Turn on two-step verification. Never share an OTP. Check a link before you open it.']];
-const AI=[['What is AI?','Artificial Intelligence means computer systems doing tasks that usually need human thinking, such as understanding language or recognising pictures.'],['Where do we see AI?','Voice assistants, spam filters, map traffic estimates, video recommendations and face unlock.'],['Machine learning','A way of building AI where the system learns patterns from many examples instead of following only hand-written rules.'],['Generative AI','AI that creates new text, images, audio or code. Chat assistants such as Claude, ChatGPT and Gemini are examples.'],['How to write a good prompt','Say what you want, give the background, and mention the format. Example: "I have sales in column D and city in column B. Give me an Excel formula for Lucknow total sales."'],['AI can be wrong','AI can give a confident but incorrect answer. Check important facts, numbers and formulas yourself.'],['Privacy','Do not paste passwords, OTPs, bank details or private company data into an AI tool without permission.'],['AI for Excel learners','AI can explain a formula or suggest one. Test it on a few rows where you already know the answer.']];
+const AI=[['What is AI?','Artificial Intelligence means computer systems doing tasks that usually need human thinking, such as understanding language or recognising pictures.'],['Where do we see AI?','Voice assistants, spam filters, map traffic estimates, video recommendations and face unlock.'],['Machine learning','A way of building AI where the system learns patterns from many examples instead of following only hand-written rules.'],['Generative AI','AI that creates new text, images, audio or code. Chat assistants such as Claude, ChatGPT and Gemini are examples.'],['How to write a good prompt','Say what you want, give the background, and mention the format. Example: "I have sales in column D and city in column B. Give me an Excel formula for Mumbai total sales."'],['AI can be wrong','AI can give a confident but incorrect answer. Check important facts, numbers and formulas yourself.'],['Privacy','Do not paste passwords, OTPs, bank details or private company data into an AI tool without permission.'],['AI for Excel learners','AI can explain a formula or suggest one. Test it on a few rows where you already know the answer.']];
 const QUIZ={comp:[['Which is an input device?',['Monitor','Keyboard','Speaker'],1],['What is often called the brain of the computer?',['CPU','RAM','Printer'],0],['Which memory is cleared when power goes off?',['SSD','Hard disk','RAM'],2],['Which is an operating system?',['Chrome','Windows','Excel'],1],['1 byte equals',['8 bits','4 bits','1000 bits'],0],['What should you never share?',['Your city','An OTP','A file name'],1]],
 ai:[['Machine learning means',['Learning patterns from examples','Repairing machines','Typing faster'],0],['Generative AI can',['Only add numbers','Create new text or images','Print paper'],1],['AI answers are',['Always correct','Sometimes wrong, so check them','Never useful'],1],['A good prompt should',['Be one word','Say what you want with background','Include your password'],1],['Which is safe to paste into an AI tool?',['Bank PIN','A made-up sample table','An OTP'],1]]};
 function theory(box,list){list.forEach(([q,a])=>$(box).append(el('details',{},el('summary',{textContent:q}),el('p',{textContent:a}))))}
@@ -897,6 +1095,452 @@ function quiz(box,items){
 }
 theory('comptheory',COMPUTER);theory('aitheory',AI);quiz('compquiz',QUIZ.comp);quiz('aiquiz',QUIZ.ai);
 playDemo();
+Object.assign(MEANING,{LEN:'counts the characters in a text',MID:'takes characters from the middle of a text',TRIM:'removes extra spaces',LOWER:'changes text to small letters',DAY:'gets the day number from a date',DATE:'builds a date from year, month and day'});
+NAMES.push('DATE','DAY','LEN','LOWER','TRIM','MID');
+Object.assign(DEMOS,{lenmid:'=MID(G3,1,2)',clean:'=TRIM(A4)',daydate:'=DAY(C4)'});
+// ---- three more case studies ----
+Object.assign(SHEETS,{
+ slip:{g:[['Employee','Basic','HRA','Allowance','PF','Days worked'],['E101',18000,7200,2000,2160,26],['E102',25000,10000,3000,3000,24],['E103',15000,6000,1500,1800,22],['E104',30000,12000,4000,3600,26]]},
+ store:{g:[['Item','Opening','In','Out','Min level','Unit cost'],['Bolt',500,200,620,100,2],['Nut',300,100,150,120,1],['Washer',200,0,180,50,1],['Bearing',40,60,55,30,85]]},
+ attend:{g:[['Name','Mon','Tue','Wed','Thu','Fri'],['Asha','P','P','P','P','P'],['Vikram','P','A','P','A','P'],['Meena','A','P','P','P','P'],['Arjun','A','A','P','A','P']]}
+});
+const MORECASES=[
+{name:'💵 Salary slip',sheet:'slip',story:'Prepare salary figures for four employees.',steps:[
+ ['Gross salary of E101 (Basic + HRA + Allowance).','=SUM(B2:D2)','SUM','The three pay parts sit side by side.'],
+ ['Net salary of E101 (Gross minus PF).','=SUM(B2:D2)-E2','SUM','PF is deducted from gross.'],
+ ['Total PF of all employees.','=SUM(E2:E5)','SUM','PF is column E.'],
+ ['How many employees worked all 26 days?','=COUNTIF(F2:F5,26)','COUNTIF','The condition is the number 26.'],
+ ['Employee with the highest Basic.','=INDEX(A2:A5,MATCH(MAX(B2:B5),B2:B5,0))','INDEX','Find the maximum, then its name.']]},
+{name:'📦 Stock register',sheet:'store',story:'The storekeeper needs closing stock and reorder alerts.',steps:[
+ ['Closing stock of Bolt.','=B2+C2-D2','','Opening + In − Out.'],
+ ['Bolt: "Reorder" if closing stock is below Min level, otherwise "OK".','=IF(B2+C2-D2<E2,"Reorder","OK")','IF','Compare closing stock with E2.'],
+ ['Total quantity that went out.','=SUM(D2:D5)','SUM','Out is column D.'],
+ ['Value of Bearing closing stock (closing × unit cost).','=(B5+C5-D5)*F5','','Use brackets before multiplying.'],
+ ['Total value of opening stock.','=SUMPRODUCT(B2:B5,F2:F5)','SUMPRODUCT','Opening × cost, row by row.']]},
+{name:'🗓️ Attendance register',sheet:'attend',story:'Summarise one week of attendance. P is present, A is absent.',steps:[
+ ['Days present for Asha.','=COUNTIF(B2:F2,"P")','COUNTIF','Count across her row.'],
+ ['Total absent marks in the whole week.','=COUNTIF(B2:F5,"A")','COUNTIF','The range covers all rows and days.'],
+ ['Attendance % of Vikram as a number out of 100.','=COUNTIF(B3:F3,"P")/5*100','COUNTIF','Present days divided by 5, times 100.'],
+ ['How many people were present on Monday?','=COUNTIF(B2:B5,"P")','COUNTIF','Monday is column B.'],
+ ['Arjun: "Warning" if present fewer than 3 days, otherwise "Fine".','=IF(COUNTIF(B5:F5,"P")<3,"Warning","Fine")','IF','Put COUNTIF inside IF.']]}
+];
+MORECASES.forEach(c=>{CASES.push(c);$('kpick').append(el('option',{value:CASES.length-1,textContent:c.name}))});
+// ---- lesson search ----
+$('find').oninput=()=>{
+  const q=$('find').value.trim().toLowerCase(),box=$('found');box.textContent='';if(!q)return;
+  const hit=L.map((x,i)=>[x,i]).filter(([x])=>(x.t+' '+x.why+' '+(x.syn||'')+' '+x.l).toLowerCase().includes(q)).slice(0,8);
+  if(!hit.length){box.append(el('p',{textContent:'No lesson found. Try a function name such as SUM or VLOOKUP.'}));return}
+  hit.forEach(([x,i])=>box.append(el('button',{type:'button',textContent:x.t,onclick:()=>{go(i);$('find').value='';box.textContent='';$('lesson').scrollIntoView()}})));
+};
+// ---- mock interview with timer ----
+const IQ=[
+['Which function finds a value and returns data from another column?',['VLOOKUP','COUNT','TRIM'],0],
+['What does $A$1 mean?',['A currency value','A fixed (absolute) reference','A hidden cell'],1],
+['Best tool to summarise thousands of rows by category?',['Pivot Table','Word Art','Page Break'],0],
+['COUNTA counts',['Only numbers','Non-empty cells','Only blank cells'],1],
+['Which returns a chosen value when a formula errors?',['IFERROR','AND','LEN'],0],
+['An advantage of INDEX + MATCH over VLOOKUP is that it',['Can look to the left','Makes charts','Prints faster'],0],
+['Shortcut to turn filters on or off?',['Ctrl+Shift+L','Ctrl+B','Ctrl+P'],0],
+['In SUMIFS, the first input is the',['Criteria','Sum range','Sheet name'],1],
+['Which feature restricts what can be typed in a cell?',['Data Validation','Freeze Panes','Wrap Text'],0],
+['Power Query is mainly used to',['Import and clean data','Draw shapes','Send email'],0],
+['XLOOKUP by default does',['Approximate match','Exact match','No match'],1],
+['Which removes extra spaces from text?',['TRIM','MID','ROUND'],0],
+['Conditional Formatting is used to',['Highlight cells by rule','Protect the file','Merge workbooks'],0],
+['Freeze Panes is used to',['Keep headings visible while scrolling','Stop formulas calculating','Lock the computer'],0]];
+let mq=[],mn=0,mpts=0,mleft=0,mtimer=null,mwrong=[];
+function mockEnd(){
+  clearInterval(mtimer);mtimer=null;$('mrun').hidden=true;$('mstart').hidden=false;$('mstart').textContent='Try again';
+  const box=$('mresult');box.textContent='';box.append(el('p',{className:'rscore',textContent:mpts+' / '+mq.length}),el('p',{textContent:mn<mq.length?'Time is up.':'Interview finished.'}));
+  if(mwrong.length)box.append(el('b',{textContent:'Revise these'}),el('ul',{},...mwrong.map(([q,o,a])=>el('li',{textContent:q+' Answer: '+o[a]}))));
+}
+function mockQ(){const [q,o,a]=mq[mn];$('mnum').textContent='Question '+(mn+1)+' of '+mq.length;$('mtext').textContent=q;$('mopts').textContent='';
+  o.forEach((t,j)=>$('mopts').append(el('button',{type:'button',textContent:t,onclick:()=>{if(j===a)mpts++;else mwrong.push(mq[mn]);if(++mn<mq.length)mockQ();else mockEnd()}})))}
+const clock=()=>$('mclock').textContent='⏱ '+Math.floor(mleft/60)+':'+String(mleft%60).padStart(2,'0');
+$('mstart').onclick=()=>{mq=[...IQ].sort(()=>Math.random()-.5).slice(0,10);mn=mpts=0;mwrong=[];mleft=300;$('mresult').textContent='';$('mstart').hidden=true;$('mrun').hidden=false;clock();mockQ();
+  clearInterval(mtimer);mtimer=setInterval(()=>{mleft--;clock();if(mleft<=0)mockEnd()},1000)};
+// ---- share and feedback ----
+const SITE='https://sms24051999-lgtm.github.io/excel-abhyas/';
+const MSG='Learn and practise Excel free on Excel Abhyas';
+$('wa').href='https://wa.me/?text='+encodeURIComponent(MSG+' '+SITE);
+$('lishare').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(SITE);
+function copyText(text,note){const fail=()=>{$('shraw').hidden=false;$('shraw').value=text;$('shraw').select();$('shmsg').textContent='Copy the text from the box.'};
+  try{navigator.clipboard.writeText(text).then(()=>$('shmsg').textContent=note,fail)}catch(e){fail()}}
+$('copylink').onclick=()=>copyText(SITE,'Link copied.');
+$('fbcopy').onclick=()=>{const t=$('fbtext').value.trim();if(!t){$('shmsg').textContent='Write your feedback first.';return}copyText('Excel Abhyas feedback: '+t,'Copied. Now open LinkedIn and paste it in a message.')};
+// ---- animated intro, like a short video ----
+const reel=$('reel'),scenes=[...reel.querySelectorAll('.scene')];
+let si=0,rt=null,stopped=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function scene(i){si=(i+scenes.length)%scenes.length;scenes.forEach((s,j)=>s.classList.toggle('on',j===si));
+  [...$('rbars').children].forEach((b,j)=>b.className=j<si?'full':j===si?(stopped?'full':'run'):'');
+  clearTimeout(rt);if(!stopped)rt=setTimeout(()=>scene(si+1),4500)}
+scenes.forEach(()=>$('rbars').append(el('i',{})));
+const rlabel=()=>$('rplay').textContent=stopped?'▶':'⏸';
+$('rplay').onclick=()=>{stopped=!stopped;reel.classList.toggle('stopped',stopped);rlabel();scene(si)};
+$('rnext').onclick=()=>scene(si+1);
+reel.classList.toggle('stopped',stopped);rlabel();scene(0);
+// ---- visit counter: set the GoatCounter code to switch it on ----
+const GOAT='';
+if(GOAT&&location.hostname.endsWith('github.io')){const s=el('script',{async:true,src:'https://gc.zgo.at/count.js'});s.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';document.body.append(s)}
+/* Excel Tools: ribbon theory with a live practice sheet */
+(()=>{
+const BASE=[['Item','Qty','Price','Date'],['Notebook','12','45','05-01-2026'],['Pen','40','10','12-01-2026'],['Marker','8','30','20-01-2026'],['Stapler','3','120','28-01-2026']];
+const fresh=()=>({d:BASE.map(r=>r.slice()),s:{},w:[],grid:true,span:{},hide:{},note:'',extra:null,freeze:false});
+const css=(S,cells,o)=>cells.forEach(k=>S.s[k]=Object.assign(S.s[k]||{},o));
+const row=r=>[0,1,2,3].map(c=>r+','+c),col=c=>[1,2,3,4].map(r=>r+','+c),all=[0,1,2,3,4].flatMap(row);
+const sortBy=(S,c,desc)=>{const h=S.d.shift();S.d.sort((a,b)=>(desc?-1:1)*(isNaN(a[c])?a[c].localeCompare(b[c]):a[c]-b[c]));S.d.unshift(h)};
+const bars=S=>{S.extra='<div class="rchart">'+S.d.slice(1).map(r=>'<span style="height:'+(+r[1]*2+8)+'px"><em>'+r[1]+'</em><small>'+r[0]+'</small></span>').join('')+'</div>'};
+/* [name, shortcut, what it does, how to use, effect] */
+const R={
+Home:[
+['Copy and Paste','Ctrl+C, Ctrl+V','Copy makes a duplicate of cells. Cut (Ctrl+X) moves them.','Select cells, press Ctrl+C, click the target cell, press Ctrl+V.',S=>{S.d.push(S.d[1].slice());S.note='Row 2 was copied and pasted at the bottom.'}],
+['Format Painter','Home > Clipboard','Copies only the formatting of one cell to other cells.','Select the styled cell, click the brush, drag over the target cells. Double-click the brush to use it many times.',S=>{css(S,row(0),{background:'#ffe08a',fontWeight:'700'});css(S,row(2),{background:'#ffe08a',fontWeight:'700'});S.note='Header style painted on row 3.'}],
+['Font and Size','Ctrl+Shift+F','A font is the style of the letters. Size is measured in points; 11 is the usual default.','Select cells, then choose from the Font and Font Size boxes.',S=>css(S,all,{fontFamily:'Georgia,serif',fontSize:'17px'})],
+['Bold, Italic, Underline','Ctrl+B, Ctrl+I, Ctrl+U','Makes important text stand out.','Select cells and press the shortcut. Press again to remove.',S=>{css(S,row(0),{fontWeight:'800'});css(S,col(0),{fontStyle:'italic'});css(S,col(2),{textDecoration:'underline'})}],
+['Font and Fill Color','Home > Font','Font color paints the text. Fill color paints the cell background.','Select cells, then use the A (text) or bucket (fill) button.',S=>{css(S,row(0),{background:'#0f6b41',color:'#fff'});css(S,col(2),{color:'#c0392b'})}],
+['Borders','Alt, H, B, A','Draws lines around cells. Gridlines alone do not print by default.','Select the table, open Borders, choose All Borders.',S=>css(S,all,{border:'2px solid #222'})],
+['Alignment','Alt, H, A, L / C / R','Text sits left, numbers sit right by default. You can change this.','Select cells and click Left, Center or Right.',S=>css(S,all,{textAlign:'center'})],
+['Merge and Center','Alt, H, M, C','Joins cells into one wide cell. Only the upper-left value is kept, so avoid it inside data tables.','Select the cells in a title row and click Merge & Center.',S=>{S.d.unshift(['Stationery Stock','','','']);S.span['0,0']=4;css(S,['0,0'],{textAlign:'center',fontWeight:'800'})}],
+['Wrap Text','Alt, H, W','Shows long text on several lines inside one cell.','Select the cell and click Wrap Text. Alt+Enter adds a line break by hand.',S=>{S.d[1][0]='Notebook with ruled pages, large size';css(S,['1,0'],{whiteSpace:'normal',maxWidth:'110px'})}],
+['Number Format','Ctrl+Shift+4 (currency), Ctrl+Shift+5 (%)','Changes how a number looks, not its value.','Select numbers, then choose General, Number, Currency, Date or Percentage. Ctrl+1 opens all options.',S=>{S.d.slice(1).forEach(r=>r[2]='₹'+(+r[2]).toFixed(2))}],
+['Conditional Formatting','Alt, H, L','Colors cells automatically when a rule is true.','Select the Qty column, choose Highlight Cells Rules > Less Than, type 10.',S=>{S.d.forEach((r,i)=>{if(i&&+r[1]<10)css(S,[i+',1'],{background:'#ffc7ce',color:'#9c0006'})});S.note='Rule: Qty less than 10.'}],
+['Format as Table','Ctrl+T','Turns a range into a table with banded rows, filters and automatic expansion.','Click inside the data, press Ctrl+T, keep "My table has headers" ticked.',S=>{css(S,row(0),{background:'#1f4e78',color:'#fff'});css(S,row(1).concat(row(3)),{background:'#ddebf7',color:'#14231b'});S.d[0]=S.d[0].map(x=>x+' ▾')}],
+['AutoSum','Alt + =','Writes a SUM formula for the numbers above or beside the cell.','Click the empty cell below the numbers and press Alt and =.',S=>{S.d.push(['Total',String(S.d.slice(1).reduce((a,r)=>a+ +r[1],0)),'','']);css(S,row(5),{fontWeight:'800'})}],
+['Find and Replace','Ctrl+F, Ctrl+H','Finds text, or changes it everywhere at once.','Press Ctrl+H, type the old and new text, click Replace All.',S=>{S.d[2][0]='Gel Pen';css(S,['2,0'],{background:'#ffe08a'});S.note='Replaced "Pen" with "Gel Pen".'}]],
+Insert:[
+['PivotTable','Alt, N, V','Summarises large data by dragging fields, with no formulas.','Click in the data, Insert > PivotTable, drag a text field to Rows and a number field to Values.',S=>{S.extra='<p><b>Pivot result:</b> Items sold in January: 4 rows, total Qty 63.</p>'}],
+['Chart','Alt+F1','Shows numbers as pictures. Column compares, Line shows trend, Pie shows share.','Select labels and numbers, then Insert > Recommended Charts.',bars],
+['Picture and Shapes','Insert > Illustrations','Adds images, arrows and boxes on top of the sheet.','Insert > Pictures or Shapes, then drag to size.',S=>{S.extra='<p style="font-size:34px;margin:6px">⬛ ➜ ⬤ ▲</p>'}],
+['Link','Ctrl+K','Makes a cell open a website, file or another sheet.','Select the cell, press Ctrl+K, paste the address.',S=>css(S,col(0),{color:'#0b61c4',textDecoration:'underline'})],
+['Comment and Note','Shift+F2 (note)','Attaches a message to a cell without changing its value.','Right-click the cell and choose New Comment or New Note.',S=>{S.d[1][1]+=' 💬';S.note='Note on B2: "Check stock again on Friday."'}]],
+'Page Layout':[
+['Orientation and Size','Alt, P, O','Portrait is tall, Landscape is wide. Wide tables fit better in Landscape.','Page Layout > Orientation, then Size > A4.',S=>{S.extra='<div class="paper">A4 · Landscape</div>'}],
+['Print Area and Print','Ctrl+P','Prints only the cells you choose.','Select cells, Page Layout > Print Area > Set, then Ctrl+P to preview.',S=>{css(S,all,{outline:'2px dashed #0b61c4'})}],
+['Print Titles','Alt, P, I','Repeats the header row on every printed page.','Page Layout > Print Titles > Rows to repeat at top: $1:$1.',S=>{css(S,row(0),{background:'#ffe08a'});S.note='Row 1 will repeat on each page.'}]],
+Formulas:[
+['Insert Function','Shift+F3','Helps you find a function and fill its parts.','Click a cell, press Shift+F3, search, then fill each box.',S=>{S.d.push(['Average qty','=AVERAGE(B2:B5)','15.75',''])}],
+['Name Manager','Ctrl+F3','Gives a friendly name to a range, such as Prices.','Select the range, type a name in the Name Box, press Enter.',S=>{css(S,col(2),{background:'#d9f2d9'});S.note='C2:C5 is named Prices, so =SUM(Prices) gives 205.'}],
+['Absolute Reference','F4','$ locks a row or column so it does not move when copied.','While editing a reference, press F4: A1, $A$1, A$1, $A1.',S=>{S.note='=B2*$F$1 keeps F1 fixed while B2 changes to B3, B4...'}],
+['Show Formulas','Ctrl+`','Shows formulas in cells instead of results.','Press Ctrl and the key above Tab. Press again to go back.',S=>{S.d[0].push('Amount');S.d.slice(1).forEach((r,i)=>r.push('=B'+(i+2)+'*C'+(i+2)))}]],
+Data:[
+['Sort A to Z','Alt, A, S, A','Arranges rows in order and keeps each row together.','Click one cell in the column and choose A to Z or Z to A.',S=>sortBy(S,0)],
+['Sort by Number','Data > Sort','Orders rows from largest to smallest or the reverse.','Data > Sort, pick the column and the order.',S=>sortBy(S,1,true)],
+['Filter','Ctrl+Shift+L','Hides rows that do not match, without deleting them.','Press Ctrl+Shift+L, open a header arrow, tick what you need.',S=>{S.d[0]=S.d[0].map(x=>x+' ▾');S.hide={3:1,4:1};S.note='Filter: Qty greater than 10.'}],
+['Remove Duplicates','Alt, A, M','Deletes repeated rows. Keep a copy first.','Click in the data, Data > Remove Duplicates, choose columns.',S=>{S.note='A repeated "Pen" row would be removed; unique rows stay.'}],
+['Text to Columns','Alt, A, E','Splits one column into several, for example "Amit,Sales".','Select the column, Data > Text to Columns, choose Delimited, tick Comma.',S=>{S.d[0].splice(3,1,'Day','Month');S.d.slice(1).forEach(r=>{const p=r[3].split('-');r.splice(3,1,p[0],p[1])})}],
+['Data Validation','Alt, A, V, V','Allows only chosen values in a cell, such as a drop-down list.','Data > Data Validation > Allow: List, type Yes,No.',S=>{S.d[1][0]+=' ▾';S.note='Drop-down: Notebook, Pen, Marker, Stapler.'}]],
+Review:[
+['Spelling','F7','Checks spelling in the sheet.','Press F7 and accept or ignore each suggestion.',S=>{S.note='Spelling check complete.'}],
+['Protect Sheet','Alt, R, P, S','Stops accidental changes to locked cells.','Unlock input cells with Ctrl+1 > Protection, then Review > Protect Sheet.',S=>{css(S,all,{background:'#e3e3e3',color:'#333'});S.note='🔒 Sheet is protected.'}]],
+View:[
+['Freeze Panes','Alt, W, F, F','Keeps headings visible while you scroll.','Click cell B2, then View > Freeze Panes.',S=>{css(S,row(0).concat([1,2,3,4].map(r=>r+',0')),{background:'#cfe8da',color:'#14231b'});S.note='Row 1 and column A stay in place.'}],
+['Gridlines','Alt, W, V, G','Shows or hides the light cell lines on screen.','View > untick Gridlines.',S=>{S.grid=false}],
+['Zoom','Ctrl + mouse wheel','Makes the sheet look bigger or smaller; printing is not affected.','Use the slider at the bottom right.',S=>css(S,all,{fontSize:'19px'})]],
+File:[
+['New, Open, Save','Ctrl+N, Ctrl+O, Ctrl+S','Creates, opens and saves a workbook.','Press Ctrl+S often. F12 opens Save As.',S=>{S.note='✔ Saved as Stock.xlsx'}],
+['Save as PDF','F12','Makes a file that looks the same on every device.','F12, choose PDF in "Save as type".',S=>{S.extra='<div class="paper">📄 Stock.pdf</div>'}],
+['Undo and Redo','Ctrl+Z, Ctrl+Y','Takes back or repeats your last action.','Press Ctrl+Z as many times as needed.',S=>{S.note='Last change undone.'}]]
+};
+const THEORY=[
+['What is Excel?','Excel is a spreadsheet program. A file is a <b>workbook</b>; it holds <b>worksheets</b>. A sheet has columns (A, B, C) and rows (1, 2, 3). Where they meet is a <b>cell</b>, such as B2. A group of cells is a <b>range</b>, such as A1:C5.'],
+['Screen parts','<b>Ribbon</b>: tools in tabs. <b>Name Box</b>: address of the selected cell. <b>Formula Bar</b>: content of the cell. <b>Sheet tabs</b>: at the bottom. <b>Status Bar</b>: quick Sum, Average and Count of the selection.'],
+['Data types','<b>Text</b> aligns left. <b>Numbers</b> and <b>dates</b> align right. A date is stored as a number. TRUE and FALSE are logical values. A number stored as text will not add up.'],
+['Formulas and references','Every formula starts with =. Relative (A1) moves when copied. Absolute ($A$1) stays fixed. Mixed (A$1 or $A1) locks one side. Order: brackets, powers, multiply and divide, add and subtract.'],
+['Common errors','<b>#DIV/0!</b> divided by zero. <b>#N/A</b> value not found. <b>#NAME?</b> misspelt name. <b>#REF!</b> deleted cell. <b>#VALUE!</b> wrong type. <b>####</b> column is too narrow.'],
+['Good table habits','One header row. No blank rows or merged cells inside data. One type of data in each column. Keep the raw data separate from the report.'],
+['Charts and PivotTables','Use Column to compare, Line for change over time, Pie only for a few parts of a whole. A PivotTable groups and totals data; press Refresh after the source changes.'],
+['Printing','Check Print Preview (Ctrl+P), set A4 and orientation, use "Fit to 1 page wide" and repeat the header row.']];
+const sec=document.createElement('section');sec.id='toolsec';
+sec.innerHTML='<div class="card"><h2>🧰 Excel Tools: see how each one works</h2><p>Pick a ribbon tab, then a tool. Read the theory and watch the sheet change. This is a practice copy, not Microsoft Excel; shortcuts are for Excel on Windows.</p><div class="rtabs" id="rtabs"></div><div class="rtools" id="rtools"></div><div class="rinfo" id="rinfo" aria-live="polite"></div><div class="rbtns"><button type="button" id="rafter">After</button><button type="button" id="rbefore">Before</button></div><div class="rsheet" id="rsheet"></div></div>'
++'<div class="card gap"><h2>🔤 Font lab: try it yourself</h2><div class="rbtns"><select id="ffam" aria-label="Font"><option value="Calibri,Carlito,sans-serif">Calibri</option><option value="Arial,sans-serif">Arial</option><option value="Georgia,serif">Georgia</option><option value="\'Times New Roman\',serif">Times New Roman</option><option value="\'Courier New\',monospace">Courier New</option></select><select id="fsize" aria-label="Font size"><option>11</option><option>14</option><option selected>18</option><option>24</option><option>32</option></select><button type="button" data-f="b"><b>B</b></button><button type="button" data-f="i"><i>I</i></button><button type="button" data-f="u"><u>U</u></button><label>Text <input type="color" id="fcol" value="#14231b"></label><label>Fill <input type="color" id="ffill" value="#ffffff"></label></div><div class="flab"><div id="fcell">Excel Abhyas 123</div></div></div>'
++'<div class="card gap"><h2>📖 Theory notes</h2>'+THEORY.map(t=>'<details><summary>'+t[0]+'</summary><p>'+t[1]+'</p></details>').join('')+'</div>';
+$('panel-tools').append(sec);
+let tab='Home',cur=0,after=true;
+function draw(){
+  const t=R[tab][cur],S=fresh();if(after)t[4](S);
+  $('rsheet').innerHTML='<div class="rscroll"><table class="'+(S.grid?'':'nogrid')+'"><tr><th></th>'+S.d.reduce((a,r)=>r.length>a.length?r:a,[]).map((x,i)=>'<th>'+'ABCDEFG'[i]+'</th>').join('')+'</tr>'
+  +S.d.map((r,i)=>S.hide[i]?'':'<tr><th>'+(i+1)+'</th>'+r.map((v,c)=>{const k=i+','+c;if(S.span[i+',0']&&c)return'';const st=Object.entries(S.s[k]||{}).map(([p,q])=>p.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())+':'+q).join(';');return'<td'+(S.span[k]?' colspan="'+S.span[k]+'"':'')+' style="'+st+'">'+v+'</td>'}).join('')+'</tr>').join('')+'</table></div>'+(S.extra||'')+(S.note?'<p class="rnote">'+S.note+'</p>':'');
+  $('rinfo').innerHTML='<h3>'+t[0]+'</h3><p><kbd>'+t[1]+'</kbd></p><p><b>What it does:</b> '+t[2]+'</p><p><b>How to use:</b> '+t[3]+'</p>';
+  $('rafter').setAttribute('aria-pressed',after);$('rbefore').setAttribute('aria-pressed',!after);
+}
+function btn(box,text,on,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.setAttribute('aria-pressed',on);b.onclick=fn;box.append(b)}
+function menu(){
+  $('rtabs').innerHTML='';$('rtools').innerHTML='';
+  ['File','Home','Insert','Page Layout','Formulas','Data','Review','View'].forEach(n=>btn($('rtabs'),n,n===tab,()=>{tab=n;cur=0;after=true;menu()}));
+  R[tab].forEach((t,i)=>btn($('rtools'),t[0],i===cur,()=>{cur=i;after=true;menu()}));
+  draw();
+}
+$('rafter').onclick=()=>{after=true;draw()};$('rbefore').onclick=()=>{after=false;draw()};
+menu();
+const F={b:false,i:false,u:false};
+function font(){const c=$('fcell').style;c.fontFamily=$('ffam').value;c.fontSize=$('fsize').value+'pt';c.color=$('fcol').value;c.background=$('ffill').value;c.fontWeight=F.b?'700':'400';c.fontStyle=F.i?'italic':'normal';c.textDecoration=F.u?'underline':'none'}
+['ffam','fsize','fcol','ffill'].forEach(id=>$(id).oninput=font);
+sec.querySelectorAll('[data-f]').forEach(b=>{b.setAttribute('aria-pressed',false);b.onclick=()=>{const k=b.dataset.f;F[k]=!F[k];b.setAttribute('aria-pressed',F[k]);font()}});
+font();
+window.RIBBON=R;
+})();
+/* Excel Office Game: 8 levels, Intern to Excel Manager */
+(()=>{
+const G=[['Name','Region','Sales','Stock'],['Amit','North',18000,12],['Neha','South',25000,8],['Ravi','North',22000,15],['Meena','East',16000,5],['Karan','South',30000,20]];
+const ALT=[G[0],['Amit','North',19000,12],['Neha','South',26000,8],['Ravi','East',23000,15],['Meena','North',21000,5],['Karan','South',31000,20]];
+const PAY=[['Name','Basic','HRA','Bonus','Total'],['Amit',12000,4000,1000,17000],['Neha',15000,5000,2000,22000],['Ravi',14000,4500,1500,21000],['Meena',11000,3500,500,15000]];
+const RANK=['Intern','Trainee','Junior Executive','Executive','Senior Executive','Team Lead','Assistant Manager','Manager','Excel Manager'];
+const L=[
+{t:'First day: total sales',m:'Welcome! I need the total of all sales, quickly.',f:'=SUM(C2:C6)',h:'Add the range C2 to C6 with SUM.'},
+{t:'Low stock alert',m:'Tap every Stock cell that is below 10, then press Submit.',pick:['D3','D5'],h:'Look only at column D. Which numbers are smaller than 10?'},
+{t:'Average sale',m:'The client wants the average sale.',f:'=AVERAGE(C2:C6)',h:'Use AVERAGE on the Sales column.'},
+{t:'North team',m:'How many people work in the North region?',f:'=COUNTIF(B2:B6,"North")',h:'COUNTIF(range, "North").'},
+{t:'Salary slip mistake',m:'One Total is wrong. Tap that cell before it reaches Accounts!',g:PAY,pick:['E4'],h:'Add Basic, HRA and Bonus for each row and compare.'},
+{t:'North sales',m:'Now give me the total sales of the North region only.',f:'=SUMIF(B2:B6,"North",C2:C6)',h:'SUMIF(where to look, what to find, what to add).'},
+{t:'Target check',m:'For Meena (row 5): show "Target Met" if sales are 20000 or more, otherwise "Not Met".',f:'=IF(C5>=20000,"Target Met","Not Met")',h:'IF(test, value if true, value if false). Meena is in C5.'},
+{t:'Final: find Meena',m:'Last task. Look up the sales of "Meena" from the table.',f:'=VLOOKUP("Meena",A2:D6,3,FALSE)',need:/VLOOKUP|XLOOKUP|INDEX/i,h:'VLOOKUP("name", table, column number, FALSE). Sales is column 3.'}];
+let done=0,lv=0,sel=[],left=0,timer,hinted=false,stars=[];
+try{const s=JSON.parse(localStorage.getItem('xlgame'));if(s&&Array.isArray(s.stars)){stars=s.stars.slice(0,8).map(Number);done=stars.length}}catch(e){}
+const save=()=>{try{localStorage.setItem('xlgame',JSON.stringify({stars}))}catch(e){}};
+const sec=document.createElement('section');sec.id='gamesec';
+sec.innerHTML='<div class="card"><h2>🎮 Excel Office Game</h2><p>You just joined an office. Finish the Boss\'s tasks and get promoted from Intern to Excel Manager.</p><div class="gstat"><b id="grank"></b><span id="gstars"></span></div><div class="gbar"><i id="gfill"></i></div><div class="gmap" id="gmap"></div><div id="gplay"></div></div>';
+$('panel-game').append(sec);
+function status(){
+  $('grank').textContent='👔 '+RANK[done];
+  $('gstars').textContent='⭐ '+stars.reduce((a,b)=>a+b,0)+' / 24';
+  $('gfill').style.width=done/8*100+'%';
+  $('gmap').innerHTML='';
+  L.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.disabled=i>done;b.textContent=i>done?'🔒':i<done?'✔ '+(i+1):String(i+1);b.setAttribute('aria-label','Level '+(i+1));b.setAttribute('aria-pressed',i===lv);b.onclick=()=>brief(i);$('gmap').append(b)});
+}
+function brief(i){
+  clearInterval(timer);lv=i;status();
+  $('gplay').innerHTML='<div class="boss"><span>🧑‍💼</span><div><b>Level '+(i+1)+': '+L[i].t+'</b><p>The Boss has a task for you. You have 90 seconds for a time star.</p></div></div><button type="button" class="gbtn" id="gstart">▶ Start level '+(i+1)+'</button>';
+  $('gstart').onclick=()=>play(i);
+}
+function play(i){
+  const x=L[i],g=x.g||G;sel=[];left=90;hinted=false;
+  $('gplay').innerHTML='<div class="boss"><span>🧑‍💼</span><div><b>Boss says:</b><p>'+x.m+'</p></div></div><div class="gclock" id="gclock">⏱ 90s</div><div class="rscroll"><table class="gtab" id="gtab"><tr><th></th>'+g[0].map((c,n)=>'<th>'+'ABCDE'[n]+'</th>').join('')+'</tr>'+g.map((r,n)=>'<tr><th>'+(n+1)+'</th>'+r.map((v,c)=>'<td data-a="'+'ABCDE'[c]+(n+1)+'">'+v+'</td>').join('')+'</tr>').join('')+'</table></div>'
+  +(x.pick?'':'<input id="ginput" class="ginput" placeholder="Type your formula, starting with =" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your formula">')
+  +'<div class="rbtns"><button type="button" class="gbtn" id="gsend">Submit to Boss</button><button type="button" id="ghint">💡 Hint</button></div><p class="rnote" id="gmsg" aria-live="polite"></p>';
+  if(x.pick)$('gtab').querySelectorAll('td').forEach(td=>td.onclick=()=>{const a=td.dataset.a,k=sel.indexOf(a);k<0?sel.push(a):sel.splice(k,1);td.classList.toggle('on',k<0)});
+  else{$('ginput').onkeydown=e=>{if(e.key==='Enter')submit()};$('gtab').querySelectorAll('td').forEach(td=>td.onclick=()=>{$('ginput').value+=td.dataset.a;$('ginput').focus()})}
+  $('gsend').onclick=submit;
+  $('ghint').onclick=()=>{hinted=true;$('gmsg').textContent='💡 '+x.h};
+  timer=setInterval(()=>{left=Math.max(0,left-1);const c=$('gclock');if(!c)return clearInterval(timer);c.textContent=left?'⏱ '+left+'s':'⏱ Time star missed, but finish the task!';if(!left)clearInterval(timer)},1000);
+}
+function right(x){
+  if(x.pick)return sel.slice().sort().join()===x.pick.join();
+  const f=$('ginput').value.trim();
+  if(f[0]!=='='||!/[A-E][1-6]/i.test(f.replace(/\$/g,''))||(x.need&&!x.need.test(f)))return false;
+  return [G,ALT].every(g=>{const a=makeEngine(g)(x.f),b=makeEngine(g)(f);if(b.error||a.error)return false;return typeof a.value==='number'?typeof b.value==='number'&&Math.abs(a.value-b.value)<1e-6:String(a.value).toLowerCase()===String(b.value).toLowerCase()});
+}
+let tries=0,last=-1;
+function submit(){
+  const x=L[lv];if(last!==lv){last=lv;tries=0}
+  let ok=false;try{ok=right(x)}catch(e){}
+  if(!ok){tries++;$('gmsg').textContent='🧑‍💼 Not yet. '+(tries>1?x.h:'Check it once more.')+(x.pick?'':' Use cell addresses, not typed numbers.');return}
+  clearInterval(timer);
+  const s=1+(left>0?1:0)+(!hinted&&!tries?1:0),first=lv===done;
+  stars[lv]=Math.max(stars[lv]||0,s);if(first)done++;save();last=-1;status();
+  const end=done===8&&lv===7;
+  $('gplay').innerHTML='<div class="win"><div class="burst" aria-hidden="true">'+Array.from({length:24},(_,n)=>'<i style="--x:'+((n*37)%100)+'%;--d:'+(n%8)*.12+'s">'+['🎉','⭐','📊','✨'][n%4]+'</i>').join('')+'</div><h3>'+(end?'🏆 You are now an Excel Manager!':first?'Promoted: '+RANK[done]+'!':'Task done!')+'</h3><p class="gs">'+'⭐'.repeat(s)+'☆'.repeat(3-s)+'</p><p>'+(x.pick?'Correct cells: '+x.pick.join(', '):'One correct formula: <code>'+x.f+'</code>')+'</p><button type="button" class="gbtn" id="gnext">'+(lv<7?'Next level ▶':'Play again from level 1')+'</button></div>';
+  $('gnext').onclick=()=>brief(lv<7?lv+1:0);
+}
+brief(Math.min(done,7));
+window.GAME=L;
+})();
+/* opening animation + Format guide that plays by itself */
+(()=>{
+const sp=$('splash'),gone=()=>sp.remove();
+let seen=false;try{seen=sessionStorage.getItem('xlintro');sessionStorage.setItem('xlintro','1')}catch(e){}
+if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches)gone();
+else{sp.onclick=gone;setTimeout(gone,4200)}
+
+/* name, shortcut, typed value, shown as, use */
+const NF=[
+['General','Ctrl+Shift+~','1234.5','1234.5','No special style. This is the default.'],
+['Number','Ctrl+Shift+1','1234.5','1,234.50','Quantities and totals, with comma and decimals.'],
+['Currency','Ctrl+Shift+4','1234.5','₹1,234.50','Money. The symbol sits next to the number.'],
+['Accounting','Format Cells','1234.5','₹    1,234.50','Money lists. Symbols and decimals line up.'],
+['Percentage','Ctrl+Shift+5','0.25','25%','Marks, discount, growth. Excel multiplies by 100 for display.'],
+['Short Date','Home > Number > Short Date','46027','05-01-2026','A date is a number; 46027 is 5 January 2026.'],
+['Long Date','Format Cells','46027','Monday, 05 January 2026','Letters and certificates.'],
+['Time','Ctrl+Shift+2','0.75','6:00 PM','A time is a part of one day; 0.75 is three quarters.'],
+['Fraction','Format Cells','0.75','3/4','Measurements and parts.'],
+['Scientific','Ctrl+Shift+6','1234.5','1.23E+03','Very large or very small numbers.'],
+['Text','Format Cells, before typing','00425','00425','IDs and phone numbers, so leading zeros stay.'],
+['Custom 0000','Ctrl+1 > Custom','42','0042','Fixed number of digits.'],
+['Custom unit','Ctrl+1 > Custom','25','25 kg','Code 0 "kg" shows a unit and still calculates.']];
+const FF=[['.xlsx','Normal Excel workbook. Use this by default.'],['.xlsm','Workbook that contains macros.'],['.xlsb','Binary workbook; smaller and quicker for very large files.'],['.xls','Old Excel 97 to 2003 format.'],['.csv','Plain text, values only, one sheet. Colors and formulas are not kept.'],['.xltx','Template for making new files with the same design.'],['.pdf','For sharing and printing; looks the same everywhere.']];
+const s=document.createElement('div');s.className='card';s.id='fmtsec';
+s.innerHTML='<h2>🎬 Understand Formats</h2><p>The value stays the same; only the way it looks changes. This plays by itself. Tap a format to stop on it.</p><div class="fstage" id="fstage"><small id="fname"></small><div class="fvals"><span><em>You type</em><b id="fin"></b></span><i>➜</i><span><em>Excel shows</em><b id="fout"></b></span></div><p id="fuse"></p><kbd id="fkey"></kbd><div class="fline"><u id="fprog"></u></div></div><div class="rbtns"><button type="button" id="fplay"></button></div><div class="rtools" id="fchips"></div><details><summary>File formats: .xlsx, .csv, .pdf and more</summary>'+FF.map(f=>'<p><b>'+f[0]+'</b> : '+f[1]+'</p>').join('')+'</details>';
+const box=$('toolsec');box.prepend(s);s.nextElementSibling.classList.add('gap');
+let i=0,on=!matchMedia('(prefers-reduced-motion:reduce)').matches,t;
+function show(n){
+  i=n%NF.length;const f=NF[i];
+  $('fname').textContent=(i+1)+' / '+NF.length+' · '+f[0];$('fin').textContent=f[2];$('fout').textContent=f[3];$('fuse').textContent=f[4];$('fkey').textContent=f[1];
+  [...$('fchips').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  const st=$('fstage');st.classList.remove('go','run');void st.offsetWidth;st.classList.add('go');if(on)st.classList.add('run');
+  $('fplay').textContent=on?'⏸ Pause':'▶ Play';
+  clearTimeout(t);if(on)t=setTimeout(()=>show(i+1),3500);
+}
+NF.forEach((f,j)=>{const b=document.createElement('button');b.type='button';b.textContent=f[0];b.onclick=()=>{on=false;show(j)};$('fchips').append(b)});
+$('fplay').onclick=()=>{on=!on;show(i)};
+show(0);
+window.FORMATS=NF;
+})();
+/* Advanced lab: PivotTable, Charts, What-If, Power Query, Power Pivot, Macros */
+(()=>{
+const D=[['Jan','North','Pen',1200],['Jan','South','Notebook',3400],['Jan','East','Marker',900],['Jan','North','Notebook',2100],['Feb','South','Pen',1500],['Feb','North','Marker',1100],['Feb','East','Notebook',2600],['Feb','South','Marker',700],['Mar','North','Pen',1800],['Mar','East','Pen',1000],['Mar','South','Notebook',4000],['Mar','East','Marker',1300]];
+const F={Month:0,Region:1,Product:2},keys=i=>[...new Set(D.map(r=>r[i]))];
+const tbl=(rows,head)=>'<div class="rscroll"><table class="atab">'+rows.map((r,i)=>'<tr>'+r.map(c=>(i===0&&head!==false?'<th>':'<td>')+c+(i===0&&head!==false?'</th>':'</td>')).join('')+'</tr>').join('')+'</table></div>';
+const sel=(id,label,opts)=>'<label>'+label+' <select id="'+id+'">'+opts.map(o=>'<option>'+o+'</option>').join('')+'</select></label>';
+const agg=(a,how)=>how==='Count'?a.length:!a.length?0:how==='Average'?Math.round(a.reduce((x,y)=>x+y,0)/a.length):a.reduce((x,y)=>x+y,0);
+const card=(title,body)=>'<details class="card acard"><summary>'+title+'</summary>'+body+'</details>';
+const sec=document.createElement('section');sec.id='advsec';
+sec.innerHTML='<div class="card"><h2>🚀 Advanced Lab</h2><p>Open a topic and try it. These are simplified practice versions to understand the idea; do the same steps in Microsoft Excel afterwards.</p></div>'
++card('📊 PivotTable: build it yourself','<p>Choose what goes in Rows, Columns and Values. In Excel: Insert &gt; PivotTable.</p><div class="rbtns">'+sel('prow','Rows',['Region','Product','Month'])+sel('pcol','Columns',['(none)','Month','Region','Product'])+sel('pval','Values',['Sum','Count','Average'])+sel('pfil','Filter month',['All','Jan','Feb','Mar'])+'</div><div id="pvout"></div><div id="ptask" class="rinfo"></div><details><summary>See the source data (12 rows)</summary>'+tbl([['Month','Region','Product','Sales']].concat(D))+'</details>')
++card('📈 Charts: pick the right one','<div class="rbtns">'+sel('cby','Sales by',['Region','Product','Month'])+sel('ctype','Chart',['Column','Bar','Line','Pie'])+'</div><div id="cout"></div><p id="ctip" class="rnote"></p><p>In Excel: select the labels and numbers, then Insert &gt; Recommended Charts.</p>')
++card('🎯 What-If: Goal Seek and Scenarios','<p>Profit = Units × (Price − Cost) − Fixed cost</p><div class="rbtns"><label>Units <input type="number" id="wu" value="200"></label><label>Price <input type="number" id="wp" value="50"></label><label>Cost <input type="number" id="wc" value="30"></label><label>Fixed <input type="number" id="wf" value="2000"></label></div><p class="rnote" id="wres"></p><div class="rbtns"><label>Target profit <input type="number" id="wt" value="5000"></label><button type="button" id="wgo">Goal Seek units</button></div><p id="wmsg"></p><div class="rbtns">Scenarios: <button type="button" data-s="120,45">Worst</button><button type="button" data-s="200,50">Normal</button><button type="button" data-s="350,55">Best</button></div><p>Profit at different units and prices (like a Data Table):</p><div id="wtab"></div><p>In Excel: Data &gt; What-If Analysis &gt; Goal Seek, Scenario Manager or Data Table.</p>')
++card('🧹 Power Query: clean data in steps','<p>Press the steps one by one. Power Query remembers them, so Refresh repeats the cleaning on new data. In Excel: Data &gt; From Table/Range.</p><div class="rbtns"><button type="button" id="qnext">Apply next step</button><button type="button" id="qreset">Reset</button></div><ol id="qsteps"></ol><div id="qout"></div>')
++card('🔗 Power Pivot: join two tables','<p>A relationship connects tables through a common column, so you do not need to copy data with lookups.</p><b>Sales</b>'+tbl([['ProductID','Qty'],['P1',10],['P2',4],['P1',5],['P3',8]])+'<b>Products</b>'+tbl([['ProductID','Name','Price'],['P1','Pen',10],['P2','Notebook',45],['P3','Marker',30]])+'<button type="button" id="pp">Create relationship on ProductID</button><div id="ppout"></div><p>Example DAX measure:</p><pre>Total Amount := SUMX(Sales, Sales[Qty] * RELATED(Products[Price]))</pre><p>Power Pivot is available in Windows Excel; you may need to turn it on under File &gt; Options &gt; Add-ins &gt; COM Add-ins.</p>')
++card('🤖 Macros and VBA','<p>A macro repeats your steps. Save the file as <b>.xlsm</b>. Open the editor with Alt+F11, choose Insert &gt; Module, paste the code and press F5. Alt+F8 lists macros. Run macros only from sources you trust.</p><div class="rbtns">'+sel('msel','Example',['Say hello','Bold the header','Mark low stock'])+'<button type="button" id="mrunbtn">▶ Run demo</button></div><pre id="mcode"></pre><div id="mout"></div><p><b>Words to know:</b> Sub starts a macro, Dim creates a variable, For Each repeats, If checks a condition, Range points to cells.</p>');
+$('panel-advanced').append(sec);
+
+/* pivot */
+const total=(f,k,how)=>agg(D.filter(r=>r[F[f]]===k).map(r=>r[3]),how||'Sum');
+function pivot(){
+  const rf=$('prow').value,cf=$('pcol').value,how=$('pval').value,m=$('pfil').value,data=D.filter(r=>m==='All'||r[0]===m);
+  const rk=keys(F[rf]).filter(k=>data.some(r=>r[F[rf]]===k)),ck=cf==='(none)'||cf===rf?[]:keys(F[cf]);
+  const val=(a,b)=>agg(data.filter(r=>(a===null||r[F[rf]]===a)&&(b===null||r[F[cf]]===b)).map(r=>r[3]),how);
+  $('pvout').innerHTML=tbl([[rf].concat(ck,how+' of Sales')].concat(rk.map(a=>[a].concat(ck.map(b=>val(a,b)),val(a,null))),[['<b>Grand Total</b>'].concat(ck.map(b=>val(null,b)),val(null,null))]))+(cf===rf?'<p>Choose a different field for Columns.</p>':'');
+}
+['prow','pcol','pval','pfil'].forEach(i=>$(i).onchange=pivot);pivot();
+const best=f=>keys(F[f]).sort((a,b)=>total(f,b)-total(f,a))[0];
+const Q=[['Which Region has the highest total sales?',keys(1),best('Region')],['Which Product sells the most by value?',keys(2),best('Product')],['Which Month has the highest sales?',keys(0),best('Month')]];
+let q=0;
+function task(msg){
+  const x=Q[q];$('ptask').innerHTML='<b>Task '+(q+1)+' of 3:</b> '+x[0]+' Use the pivot above.<div class="rbtns">'+x[1].map(o=>'<button type="button">'+o+'</button>').join('')+'</div><p>'+(msg||'')+'</p>';
+  $('ptask').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.textContent!==x[2])return task('Not yet. Change Rows and compare the totals.');const done=q===2;q=(q+1)%3;task(done?'✅ Correct. All 3 tasks done!':'✅ Correct. Next task.')});
+}
+task();
+/* charts */
+const TIP={Column:'Best for comparing a few groups.',Bar:'Good when names are long.',Line:'Best for change over time, such as months.',Pie:'Shows share of a whole; use only a few slices.'},C=['#0f6b41','#e0a21c','#2f7fc1','#b0503c'];
+function chart(){
+  const by=$('cby').value,t=$('ctype').value,k=keys(F[by]),v=k.map(x=>total(by,x)),max=Math.max(...v),sum=v.reduce((a,b)=>a+b,0);let h='';
+  const txt=(x,y,s,a)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'">'+s+'</text>';
+  if(t==='Column')h=k.map((n,i)=>'<rect x="'+(30+i*95)+'" y="'+(170-v[i]/max*140)+'" width="60" height="'+v[i]/max*140+'" fill="'+C[i]+'"/>'+txt(60+i*95,190,n)+txt(60+i*95,164-v[i]/max*140,v[i])).join('');
+  if(t==='Bar')h=k.map((n,i)=>txt(70,45+i*55,n,'end')+'<rect x="78" y="'+(25+i*55)+'" width="'+v[i]/max*180+'" height="32" fill="'+C[i]+'"/>'+txt(84+v[i]/max*180,45+i*55,v[i],'start')).join('');
+  if(t==='Line')h='<polyline fill="none" stroke="'+C[0]+'" stroke-width="3" points="'+v.map((x,i)=>(60+i*95)+','+(170-x/max*130)).join(' ')+'"/>'+k.map((n,i)=>'<circle cx="'+(60+i*95)+'" cy="'+(170-v[i]/max*130)+'" r="5" fill="'+C[0]+'"/>'+txt(60+i*95,190,n)+txt(60+i*95,158-v[i]/max*130,v[i])).join('');
+  if(t==='Pie'){let s=0;h=k.map((n,i)=>{const p=v[i]/sum*100,o='<circle r="40" cx="90" cy="100" fill="none" stroke="'+C[i]+'" stroke-width="80" pathLength="100" stroke-dasharray="'+p+' '+(100-p)+'" stroke-dashoffset="'+(-s)+'"/>';s+=p;return o}).join('')+k.map((n,i)=>'<rect x="190" y="'+(55+i*30)+'" width="14" height="14" fill="'+C[i]+'"/>'+txt(210,67+i*30,n+' '+Math.round(v[i]/sum*100)+'%','start')).join('')}
+  $('cout').innerHTML='<svg class="achart" viewBox="0 0 310 200" role="img" aria-label="'+t+' chart of sales by '+by+': '+k.map((n,i)=>n+' '+v[i]).join(', ')+'">'+h+'</svg>';
+  $('ctip').textContent=TIP[t];
+}
+$('cby').onchange=$('ctype').onchange=chart;chart();
+/* what-if */
+const N=i=>+$(i).value||0,profit=(u,p)=>u*(p-N('wc'))-N('wf');
+function what(){
+  $('wres').textContent='Profit: ₹'+profit(N('wu'),N('wp'));
+  const ps=[N('wp')-5,N('wp'),N('wp')+5];
+  $('wtab').innerHTML=tbl([['Units \\ Price'].concat(ps)].concat([100,200,300,400].map(u=>[u].concat(ps.map(p=>profit(u,p))))));
+}
+['wu','wp','wc','wf'].forEach(i=>$(i).oninput=what);what();
+$('wgo').onclick=()=>{const m=N('wp')-N('wc');if(m<=0){$('wmsg').textContent='Price must be higher than cost.';return}const u=Math.max(0,Math.ceil((N('wt')+N('wf'))/m));$('wu').value=u;what();$('wmsg').textContent='Sell at least '+u+' units to reach ₹'+N('wt')+'.'};
+sec.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{[$('wu').value,$('wp').value]=b.dataset.s.split(',');what()});
+/* power query */
+const RAW=[['  amit ','north','1200'],['NEHA','South','3400'],['','',''],['NEHA','South','3400'],['ravi  ','EAST','900']];
+const proper=s=>s.toLowerCase().replace(/\b\w/g,m=>m.toUpperCase());
+const STEPS=[['Remove blank rows',a=>a.filter(r=>r.join(''))],['Trim extra spaces',a=>a.map(r=>r.map(x=>x.trim()))],['Capitalize each word',a=>a.map(r=>[proper(r[0]),proper(r[1]),r[2]])],['Remove duplicates',a=>a.filter((r,i)=>a.findIndex(s=>s.join('|')===r.join('|'))===i)]];
+let qs=0;
+function query(){
+  let a=RAW;STEPS.slice(0,qs).forEach(s=>a=s[1](a));
+  $('qsteps').innerHTML=STEPS.slice(0,qs).map(s=>'<li>'+s[0]+'</li>').join('')||'<li>Source (no changes yet)</li>';
+  $('qout').innerHTML=tbl([['Name','Region','Sales']].concat(a.map(r=>r.map(x=>'<span class="pre">'+(x||'&nbsp;')+'</span>'))));
+  $('qnext').disabled=qs===STEPS.length;
+}
+$('qnext').onclick=()=>{qs++;query()};$('qreset').onclick=()=>{qs=0;query()};query();
+$('pp').onclick=()=>$('ppout').innerHTML='<p class="rnote">✅ Related. Amount by product:</p>'+tbl([['Name','Qty','Amount'],['Pen',15,150],['Notebook',4,180],['Marker',8,240],['<b>Total</b>',27,570]]);
+/* macros */
+const M={'Say hello':['Sub SayHello()\n    MsgBox "Hello from Excel Abhyas"\nEnd Sub',()=>'<div class="paper">Hello from Excel Abhyas<br><b>[ OK ]</b></div>'],
+'Bold the header':['Sub BoldHeader()\n    Rows(1).Font.Bold = True\nEnd Sub',()=>tbl([['<b>Item</b>','<b>Stock</b>'],['Pen',40],['Marker',8]],false)],
+'Mark low stock':['Sub MarkLowStock()\n    Dim c As Range\n    For Each c In Range("B2:B4")\n        If c.Value < 10 Then c.Interior.Color = vbYellow\n    Next c\nEnd Sub',()=>tbl([['Item','Stock'],['Pen',40],['Marker','<mark>8</mark>'],['Stapler','<mark>3</mark>']])]};
+function macro(){$('mcode').textContent=M[$('msel').value][0];$('mout').innerHTML=''}
+$('msel').onchange=macro;$('mrunbtn').onclick=()=>$('mout').innerHTML=M[$('msel').value][1]();macro();
+
+/* creator presentation */
+const about=$('about'),close=about.querySelector('form');
+const st=document.createElement('div');st.className='cstats';
+st.innerHTML=[[L.length,'Lessons'],[Object.values(RIBBON).flat().length,'Excel tools'],[GAME.length,'Game levels'],[FORMATS.length,'Formats']].map(x=>'<span><b>'+x[0]+'</b>'+x[1]+'</span>').join('');
+const msg=document.createElement('p');msg.className='cmsg';msg.textContent='I built Excel Abhyas so that you can learn Excel by doing it yourself.';
+about.querySelector('.chips').replaceWith(msg,st);
+const sig=document.createElement('div');sig.className='sig';
+sig.innerHTML='<small>Created by</small><b>Saksham Mohan Saxena</b><em>Founder &amp; Owner, Excel Abhyas</em><button type="button">Meet the Creator</button>';
+sig.querySelector('button').onclick=()=>$('aboutbtn').click();
+document.querySelector('.wrap>footer').prepend(sig);
+})();
+/* video-style lessons (animated, optional voice) and moving background */
+(()=>{
+const bg=el('div',{id:'bgfx'});bg.setAttribute('aria-hidden','true');
+bg.innerHTML='<i></i><i></i><i></i>'+['=SUM()','=IF()','=VLOOKUP()','fx','A1','%','₹','📊','=COUNTIF()','Σ','Ctrl+T','=AVERAGE()'].map((t,n)=>'<span style="left:'+((n*83)%96)+'%;--t:'+(18+(n*7)%14)+'s;--d:-'+((n*5)%23)+'s">'+t+'</span>').join('');
+document.body.prepend(bg);
+
+/* each step: [caption, highlighted cells, formula bar, cell changes, rows to hide] */
+const V=[
+{t:'SUM: add numbers',g:[['Item','Amount'],['Rent','8000'],['Food','5000'],['Travel','2000'],['Total','']],s:[
+['Here are three expenses. We want the total.',['B2','B3','B4'],''],
+['Click the empty cell next to Total.',['B5'],''],
+['Type equals SUM, then select B2 to B4.',['B2','B3','B4','B5'],'=SUM(B2:B4)'],
+['Press Enter. The total is 15000.',['B5'],'=SUM(B2:B4)',{B5:'15000'}]]},
+{t:'IF: pass or fail',g:[['Name','Marks','Result'],['Asha','72',''],['Ravi','35',''],['John','58','']],s:[
+['Pass marks are 40. We want Pass or Fail.',['B2','B3','B4'],''],
+['IF has three parts: test, value if true, value if false.',['C2'],'=IF(B2>=40,"Pass","Fail")'],
+['Asha has 72, so the answer is Pass.',['B2','C2'],'=IF(B2>=40,"Pass","Fail")',{C2:'Pass'}],
+['Drag the fill handle down to copy the formula.',['C3','C4'],'=IF(B3>=40,"Pass","Fail")',{C3:'Fail',C4:'Pass'}]]},
+{t:'VLOOKUP: find a price',g:[['Code','Item','Price'],['P1','Pen','10'],['P2','Notebook','45'],['P3','Marker','30'],['Find P2','','']],s:[
+['We want the price of code P2.',['A3'],''],
+['VLOOKUP searches the first column of the table.',['A2','A3','A4'],'=VLOOKUP("P2",A2:C4,3,FALSE)'],
+['Number 3 means: return the third column. FALSE means exact match.',['C2','C3','C4'],'=VLOOKUP("P2",A2:C4,3,FALSE)'],
+['The price is 45.',['A3','C3','C5'],'=VLOOKUP("P2",A2:C4,3,FALSE)',{C5:'45'}]]},
+{t:'Sort and Filter',g:[['Name','Sales'],['Neha','250'],['Amit','180'],['Ravi','320'],['Meena','160']],s:[
+['This list is not in order.',[],''],
+['Click one sales cell, then choose Largest to Smallest.',['B2','B3','B4','B5'],'',{A2:'Ravi',B2:'320',A3:'Neha',B3:'250',A4:'Amit',B4:'180',A5:'Meena',B5:'160'}],
+['Press Control, Shift and L to add filters.',['A1','B1'],'',{A1:'Name ▾',B1:'Sales ▾'}],
+['Filter sales above 200. Other rows are only hidden.',['B2','B3'],'',{},[4,5]]]},
+{t:'PivotTable: quick summary',g:[['Region','Sales'],['North','100'],['South','200'],['North','300'],['South','50']],s:[
+['Many rows, and we want one total for each region.',[],''],
+['Select the data, then Insert, PivotTable.',['A1','B1','A2','B2','A3','B3','A4','B4','A5','B5'],''],
+['Drag Region to Rows and Sales to Values.',['A1','B1'],''],
+['The summary is ready: North 400, South 250.',['B2','B3'],'',{A1:'Region',B1:'Sum of Sales',A2:'North',B2:'400',A3:'South',B3:'250',A4:'Grand Total',B4:'650'},[5]]]}];
+const sec=document.createElement('section');sec.id='vidsec';
+sec.innerHTML='<div class="card"><h2>🎬 Video Lessons</h2><p>Short animated lessons that play like a video. Turn the voice on if you want to listen.</p><div class="vplayer" id="tvp"><div class="vtitle" id="tvtitle"></div><div class="vfx"><b>fx</b><span id="tvfx"></span></div><div id="tvgrid"></div><p class="vcap" id="tvcap" aria-live="polite"></p><div class="vbar"><i id="tvprog"></i></div><div class="vctl"><button type="button" id="tvprev" aria-label="Previous step">⏮</button><button type="button" id="tvplay">▶ Play</button><button type="button" id="tvnext" aria-label="Next step">⏭</button><button type="button" id="tvvoice">🔇 Voice off</button><button type="button" id="tvfull">⛶ Full screen</button></div></div><div class="vlist" id="tvlist"></div></div>';
+$('panel-videos').append(sec);
+let v=0,s=0,on=false,voice=false,t,type,run=0;
+const canTalk='speechSynthesis' in window;
+const hush=()=>{if(canTalk)speechSynthesis.cancel()};
+const stop=()=>{run++;clearTimeout(t);hush()};
+function show(){
+  stop();clearInterval(type);const id=run,x=V[v],st=x.s[s];
+  const cells={};let hide=[];x.s.slice(0,s+1).forEach(q=>{Object.assign(cells,q[3]||{});if(q[4])hide=q[4]});
+  $('tvtitle').textContent=(v+1)+'. '+x.t+' · step '+(s+1)+' of '+x.s.length;
+  $('tvgrid').innerHTML='<table><tr><th></th>'+x.g[0].map((c,n)=>'<th>'+'ABC'[n]+'</th>').join('')+'</tr>'+x.g.map((r,i)=>hide.includes(i+1)?'':'<tr><th>'+(i+1)+'</th>'+r.map((c,n)=>{const a='ABC'[n]+(i+1);return'<td class="'+(st[1].includes(a)?'hl':'')+(st[3]&&a in st[3]?' new':'')+'">'+(a in cells?cells[a]:c)+'</td>'}).join('')+'</tr>').join('')+'</table>';
+  const f=st[2],same=s&&x.s[s-1][2]===f;let n=same?f.length:0;$('tvfx').textContent=f.slice(0,n);
+  if(!same&&f)type=setInterval(()=>{$('tvfx').textContent=f.slice(0,++n);if(n>=f.length)clearInterval(type)},60);
+  $('tvcap').textContent=st[0];
+  $('tvprog').style.width=(s+1)/x.s.length*100+'%';
+  $('tvplay').textContent=on?'⏸ Pause':'▶ Play';
+  [...$('tvlist').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===v));
+  const next=()=>{if(id!==run||!on)return;if($('panel-videos').hidden){on=false;return show()}
+    if(s<x.s.length-1)s++;else if(v<V.length-1){v++;s=0}else{on=false}show()};
+  if(voice&&canTalk){const u=new SpeechSynthesisUtterance(st[0]);u.lang='en-IN';u.rate=.95;u.onend=()=>{if(id===run&&on){clearTimeout(t);t=setTimeout(next,900)}};speechSynthesis.speak(u)}
+  if(on)t=setTimeout(next,voice&&canTalk?12000:4000);
+}
+V.forEach((x,i)=>{const b=el('button',{type:'button',textContent:'▶ '+x.t});b.onclick=()=>{v=i;s=0;on=true;show()};$('tvlist').append(b)});
+$('tvplay').onclick=()=>{on=!on;if(on&&v===V.length-1&&s===V[v].s.length-1){v=0;s=0}show()};
+$('tvprev').onclick=()=>{s=Math.max(0,s-1);show()};
+$('tvnext').onclick=()=>{if(s<V[v].s.length-1)s++;else{v=(v+1)%V.length;s=0}show()};
+$('tvvoice').onclick=()=>{voice=!voice;$('tvvoice').textContent=voice?'🔊 Voice on':'🔇 Voice off';show()};
+if(!canTalk)$('tvvoice').hidden=true;
+const vp=$('tvp');if(!vp.requestFullscreen)$('tvfull').hidden=true;
+$('tvfull').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():vp.requestFullscreen();if(p)p.catch(()=>{})};
+TABS.forEach(k=>$('tab-'+k).addEventListener('click',()=>{if(k!=='videos'&&on){on=false;show()}else if(k!=='videos')stop()}));
+show();
+window.VIDEOS=V;
+})();
 </script>
 
 </body>
